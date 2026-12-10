@@ -1,0 +1,2199 @@
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap');
+:root{font-family:'DM Sans',sans-serif;color:#f5f6fa;background:#0c1020;font-synthesis:none}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#28305a 0%,#101426 48%,#0a0d18 100%);min-height:100vh}button,input,select{font:inherit}button{cursor:pointer}.app{max-width:1440px;margin:auto;padding:0 5.2%}header{height:82px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff18}.brand{display:flex;align-items:center;gap:12px}.brandIcon{background:#e9b84d;color:#11182b;width:39px;height:39px;border-radius:10px;display:grid;place-items:center}.brand b{font-family:'Barlow Condensed';font-size:21px;letter-spacing:1.3px}.brand small{display:block;color:#8c94ac;font-size:9px;letter-spacing:2px;margin-top:2px}.liveTag{font-size:10px;letter-spacing:1px;color:#e6e9f2;display:flex;align-items:center;gap:7px}.liveTag span{width:7px;height:7px;background:#4be0a1;border-radius:50%;box-shadow:0 0 10px #4be0a1}.landing{min-height:690px;display:grid;grid-template-columns:1.1fr .8fr;align-items:center;gap:9%;padding:60px 5%}.eyebrow{color:#e6b64d;font-size:10px;font-weight:800;letter-spacing:2px}.hero h1{font:900 clamp(54px,7vw,92px)/.91 'Barlow Condensed';letter-spacing:-1px;margin:22px 0}.hero h1 em{color:#e6b64d;font-style:normal}.hero p{color:#a6adc2;max-width:460px;line-height:1.8;font-size:14px}.stats{display:flex;gap:42px;margin-top:44px}.stats b{font:700 26px 'Barlow Condensed';display:block}.stats small{color:#838ca5;font-size:9px;letter-spacing:1.2px}.entryCard,.playerPanel,.sidePanel,.listPanel{background:linear-gradient(145deg,#1b2239,#141a2c);border:1px solid #ffffff16;border-radius:17px;box-shadow:0 18px 60px #0003}.entryCard{padding:28px}.tabs{display:flex;border-bottom:1px solid #ffffff19;margin:-2px 0 25px;gap:20px}.tabs button{background:none;border:0;color:#858da5;padding:0 0 14px;font-size:10px;font-weight:800;letter-spacing:1px;display:flex;gap:7px;align-items:center}.tabs button.active{color:#f0c45d;border-bottom:2px solid #e6b64d}.entryCard label,.sidePanel label,.bidInput label{display:block;color:#9ca5bc;font-size:9px;font-weight:800;letter-spacing:1.2px;margin:16px 0 8px}.entryCard input,.entryCard select,.sidePanel select,.bidInput input{width:100%;background:#0f1527;border:1px solid #ffffff20;color:white;border-radius:8px;padding:13px 12px;outline:none}.primary{background:linear-gradient(100deg,#e8b64d,#f4d477);color:#161b2b;border:0;border-radius:8px;padding:14px 18px;font-size:10px;font-weight:900;letter-spacing:1px;width:100%;margin-top:19px;display:flex;justify-content:center;align-items:center;gap:12px}.primary:disabled{opacity:.6}.primary span{font-size:18px}.secure{display:flex;align-items:center;gap:8px;color:#828ca5;font-size:10px;margin-top:20px}.message{color:#ffcc76;font-size:11px;margin-top:12px;line-height:1.5}.dashboard{padding:38px 0}.roomTop{display:flex;align-items:center;justify-content:space-between}.roomTop h2,.sectionTitle h3{font:800 34px 'Barlow Condensed';margin:6px 0}.outline{display:flex;align-items:center;gap:8px;border:1px solid #e6b64d88;background:#e6b64d12;color:#f2c65d;border-radius:8px;padding:12px 15px;font-size:10px;font-weight:800}.roomMeta{display:flex;gap:28px;color:#8992aa;font-size:9px;letter-spacing:1px;margin:17px 0 23px}.roomMeta span{display:flex;align-items:center;gap:6px}.roomMeta b{color:#f3c45d}.auctionGrid{display:grid;grid-template-columns:1.65fr .8fr;gap:18px}.playerPanel,.sidePanel{padding:22px}.panelHead{display:flex;justify-content:space-between;align-items:center;color:#dbe0ee;font-size:10px;font-weight:900;letter-spacing:1.2px;padding-bottom:15px;border-bottom:1px solid #ffffff15}.panelHead .liveTag{font-size:9px}.playerStage{text-align:center;padding:24px 4% 14px}.playerAvatar{width:104px;height:104px;border-radius:50%;margin:auto auto 15px;display:grid;place-items:center;background:linear-gradient(145deg,#e9bd5c,#925d24);border:4px solid #f6d98b55;color:#182039;font:800 34px 'Barlow Condensed';box-shadow:0 0 0 9px #e8b84d10}.playerCountry{color:#e6b64d;font-size:9px;letter-spacing:1.8px;font-weight:800}.playerStage h2{font:800 38px 'Barlow Condensed';margin:6px 0 20px}.priceCards{display:flex;justify-content:center;gap:12px}.priceCards>div{background:#0e1425;border:1px solid #ffffff14;border-radius:9px;padding:12px 28px;min-width:150px}.priceCards small,.purse small{display:block;color:#8993aa;font-size:8px;letter-spacing:1.2px}.priceCards b{font:700 24px 'Barlow Condensed';display:block;margin-top:5px}.priceCards .highest{border-color:#e6b64d66}.priceCards .highest b{color:#f1c45d}.highestTeam{font-size:10px;color:#aab2c5;margin-top:16px}.highestTeam b{color:#f1c45d}.bidControls{display:flex;gap:12px;align-items:end;border-top:1px solid #ffffff15;padding-top:16px}.bidInput{flex:1}.bidInput label{margin-top:0}.bidInput input{padding:11px}.bidButton{width:190px;margin:0}.hostControls{display:flex;gap:10px;margin-top:13px}.hostControls button{flex:1;padding:12px;border-radius:7px;border:0;font-size:10px;font-weight:900;letter-spacing:1px}.sold{background:#2cbb83;color:#071b18}.unsold{background:#394158;color:#e2e7f2}.nextBtn{margin-top:13px}.emptyStage{text-align:center;padding:48px 20px 32px}.gavel{width:68px;height:68px;background:#e8b64d16;color:#e8b64d;border-radius:50%;display:grid;place-items:center;margin:auto}.emptyStage h3{font:700 25px 'Barlow Condensed';margin:15px 0 5px}.emptyStage p{color:#9099b0;font-size:11px}.emptyStage .primary{max-width:240px;margin:22px auto 0}.manager{display:flex;align-items:center;gap:12px;margin:18px 0}.managerAvatar,.teamBadge,.smallAvatar{display:grid;place-items:center;border-radius:50%;background:#303b5d;color:#f0c65d;font-weight:900}.managerAvatar{width:42px;height:42px}.manager b,.manager small{display:block}.manager b{font-size:12px}.manager small{font-size:9px;color:#8e98b1;margin-top:4px}.sidePanel select{padding:10px;font-size:10px}.purse{background:#0e1425;border:1px solid #ffffff13;border-radius:10px;padding:15px;margin-top:19px;color:#e6b64d}.purse small{margin-top:8px}.purse b{font:800 28px 'Barlow Condensed';display:block;color:#f4f5f9;margin-top:3px}.purseBar,.tinyBar{height:4px;background:#303951;border-radius:4px;overflow:hidden;margin-top:12px}.purseBar i,.tinyBar i{height:100%;display:block;background:#e7b84f}.miniStats{display:flex;justify-content:space-between;margin-top:17px}.miniStats b,.miniStats small{display:block}.miniStats b{font:700 19px 'Barlow Condensed'}.miniStats small{color:#8791aa;font-size:8px;margin-top:4px}.teamsSection{margin-top:38px}.sectionTitle{display:flex;align-items:end;justify-content:space-between;margin-bottom:15px}.sectionTitle h3{font-size:27px}.sectionTitle>span{color:#8e97ad;font-size:9px;letter-spacing:1px}.teamGrid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}.teamCard{background:#171e32;border:1px solid #ffffff13;border-radius:11px;padding:13px}.teamCard.mine{border-color:#e6b64d88;background:#24243a}.teamHead{display:flex;gap:8px;align-items:center;min-height:37px}.teamBadge{width:31px;height:31px;font-size:9px;flex-shrink:0}.teamHead b{font-size:9px;display:block;line-height:1.3}.teamHead small{color:#8b95ad;font-size:8px}.teamMoney{display:flex;justify-content:space-between;align-items:center;margin-top:13px}.teamMoney b{font:700 18px 'Barlow Condensed'}.teamMoney small{font-size:7px;color:#8e98b1}.tinyBar{margin-top:8px;height:3px}.squadList{border-top:1px solid #ffffff13;margin-top:9px;padding-top:7px}.squadList span{display:flex;justify-content:space-between;font-size:8px;color:#aab2c4;padding:3px 0}.squadList b{color:#e9c15f}.lowerGrid{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:22px}.listPanel{padding:18px}.search{display:flex;align-items:center;gap:8px;background:#0e1425;border-radius:7px;padding:0 10px;margin:13px 0}.search input{background:none;border:0;outline:0;color:white;padding:10px 0;width:100%;font-size:10px}.playerList>div{display:flex;align-items:center;gap:9px;padding:9px 0;border-bottom:1px solid #ffffff0d}.smallAvatar{width:29px;height:29px;font-size:8px}.playerList span:nth-child(2){flex:1}.playerList b,.playerList small{display:block}.playerList b{font-size:10px}.playerList small{color:#8d97af;font-size:8px;margin-top:3px}.playerList strong{font:700 15px 'Barlow Condensed';color:#eac35f}.activity{padding:10px 0}.activity>div{display:flex;gap:9px;align-items:center;color:#aeb6c8;font-size:9px;padding:8px 0}.activity i{width:6px;height:6px;border-radius:50%;background:#e5b64e;flex-shrink:0}.members{border-top:1px solid #ffffff15;padding-top:12px;display:flex;flex-direction:column;gap:7px}.members>b{font-size:9px;letter-spacing:1px;margin-bottom:4px}.members span{font-size:10px;color:#d8deeb}.members small{display:block;color:#8490aa;font-size:8px;margin-top:2px}.footerNote{text-align:center;color:#65708b;font-size:8px;letter-spacing:1.5px;padding:30px}footer{border-top:1px solid #ffffff16;padding:19px 0;display:flex;justify-content:space-between;color:#707a93;font-size:8px;letter-spacing:1px}footer span{color:#626d85}.secure svg{color:#e6b64d}@media(max-width:850px){.landing{grid-template-columns:1fr;gap:35px;padding:55px 2%}.hero{text-align:center}.hero p{margin:auto}.stats{justify-content:center}.entryCard{max-width:520px;width:100%;margin:auto}.auctionGrid{grid-template-columns:1fr}.teamGrid{grid-template-columns:repeat(2,1fr)}.lowerGrid{grid-template-columns:1fr}}@media(max-width:520px){.app{padding:0 4%}header{height:68px}.brand b{font-size:18px}.liveTag{font-size:8px}.hero h1{font-size:58px}.stats{gap:20px}.stats b{font-size:21px}.roomTop h2{font-size:27px}.roomMeta{gap:10px;flex-wrap:wrap}.playerPanel,.sidePanel{padding:15px}.priceCards>div{min-width:0;padding:10px 14px}.priceCards b{font-size:20px}.bidControls{flex-direction:column;align-items:stretch}.bidButton{width:100%}.teamGrid{grid-template-columns:1fr 1fr;gap:7px}.teamCard{padding:10px}.teamHead b{font-size:8px}.sectionTitle>span{font-size:7px}footer{gap:10px;flex-direction:column}.outline{font-size:8px;padding:10px}.roomTop h2{font-size:25px}}
+
+.countdownBox{max-width:340px;margin:18px auto 0;background:#0e1425;border:1px solid #e6b64d44;border-radius:10px;padding:10px 14px}
+.countdownBox.urgent{border-color:#ff6b6b88;background:#261322}
+.countdownRow{display:flex;justify-content:space-between;align-items:center;font-size:9px;font-weight:800;letter-spacing:1.2px;color:#aab2c5}
+.countdownRow span{display:flex;align-items:center;gap:6px}
+.countdownRow b{font:800 22px 'Barlow Condensed';color:#f1c45d;letter-spacing:.5px}
+.countdownBox.urgent .countdownRow b{color:#ff7b7b}
+.countdownBar{height:5px;background:#262f48;border-radius:5px;overflow:hidden;margin-top:7px}
+.countdownBar i{height:100%;display:block;background:linear-gradient(90deg,#e6b64d,#f5d67b);transition:width 60ms linear}
+.countdownBox.urgent .countdownBar i{background:linear-gradient(90deg,#ff5f6d,#ff9068)}
+.resultBanner{margin-top:12px;padding:9px 13px;border-radius:8px;font-size:10px;font-weight:800;letter-spacing:.7px;text-align:center}
+.soldResult{background:#2cbb831a;border:1px solid #2cbb8355;color:#57e3aa}
+.unsoldResult{background:#39415833;border:1px solid #ffffff22;color:#b8c0d4}
+
+/* Mobile-first Home & Room Lobby matching screenshots */
+.mobileShell,.lobbyShell{max-width:520px;margin:auto;padding:18px 16px 36px}
+.homeCenter{display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:10px}
+.cricketOrb{width:54px;height:54px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#ff4d4d,#b5171e);display:grid;place-items:center;font-size:24px;box-shadow:0 0 28px #e11d4844;margin-bottom:14px}
+.readyPill{display:inline-flex;align-items:center;gap:6px;background:#241d15;border:1px solid #f59e0b44;color:#fbbf24;font-size:11px;font-weight:700;padding:5px 12px;border-radius:999px;margin-bottom:12px}
+.homeTitle{font:800 32px/1.15 'DM Sans',sans-serif;margin:0 0 20px;color:#fff}
+.homeTitle span{display:block;color:#f97316}
+.homeCard{width:100%;background:#12141c;border:1px solid #ffffff16;border-radius:16px;overflow:hidden;text-align:left;box-shadow:0 18px 50px #0006}
+.homeTabs{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid #ffffff12}
+.homeTabs button{background:none;border:0;color:#8e95a8;padding:14px 10px;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:6px;border-bottom:2px solid transparent}
+.homeTabs button.active{color:#fbbf24;border-bottom-color:#f59e0b;background:#ffffff04}
+.homeBody{padding:16px}
+.fieldLabel{display:block;font-size:11px;font-weight:600;color:#9ca3af;margin:12px 0 6px}
+.fieldLabel:first-child{margin-top:2px}
+.darkInput{width:100%;background:#1a1d27;border:1px solid #ffffff18;color:#fff;border-radius:10px;padding:12px 13px;font-size:14px;outline:none}
+.darkInput:focus{border-color:#f59e0b88}
+.homeTeamGrid,.lobbyTeamGrid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:6px}
+.teamPickTile{background:#181b25;border:1.5px solid #ffffff12;border-radius:12px;padding:8px 4px;display:flex;flex-direction:column;align-items:center;gap:5px;color:#cbd5e1;transition:transform .12s,border-color .15s}
+.homeTeamGrid .teamPickTile{background:transparent;border-color:transparent;padding:4px 2px}
+.teamPickTile.selected{border-color:#f59e0b;background:#f59e0b14}
+.homeTeamGrid .teamPickTile.selected{background:transparent;border-color:transparent}
+.homeTeamGrid .teamPickTile.selected .teamCircle{box-shadow:0 0 0 3px #f59e0b}
+.teamPickTile.taken{opacity:.42;cursor:not-allowed}
+.teamCircleWrap{position:relative;display:inline-flex}
+.teamCircle{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font:800 11px 'DM Sans',sans-serif;letter-spacing:.3px;box-shadow:0 4px 12px #0004}
+.teamCheck{position:absolute;top:-2px;right:-2px;width:16px;height:16px;border-radius:50%;background:#f59e0b;color:#111827;display:grid;place-items:center;border:2px solid #12141c}
+.teamOwnerName{font-size:10px;color:#9ca3af;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.teamPickTile.selected .teamOwnerName{color:#fbbf24;font-weight:700}
+.orangeCta{width:100%;margin-top:16px;border:0;border-radius:12px;padding:13px 16px;background:linear-gradient(90deg,#f59e0b,#ea580c);color:#fff;font-size:14px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 8px 24px #ea580c44}
+.orangeCta:disabled{opacity:.6}
+.browseBtn{width:100%;margin-top:10px;background:#1a1d27;border:1px solid #ffffff16;color:#e5e7eb;border-radius:12px;padding:11px 13px;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:space-between}
+.browseLeft{display:flex;align-items:center;gap:8px}
+.roomCountPill{background:#123022;color:#34d399;border:1px solid #10b98144;border-radius:8px;padding:3px 8px;font-size:11px;font-weight:800}
+.liveRoomsList{margin-top:10px;display:flex;flex-direction:column;gap:8px}
+.liveRoomRow{display:flex;align-items:center;justify-content:space-between;background:#181c26;border:1px solid #ffffff14;border-radius:10px;padding:9px 11px}
+.liveRoomRow b{display:block;font-size:12px;color:#fbbf24}
+.liveRoomRow small{font-size:10px;color:#9ca3af}
+.miniJoinBtn{background:#f59e0b;color:#111827;border:0;border-radius:8px;padding:6px 12px;font-size:11px;font-weight:800}
+.homeFoot{margin-top:18px;font-size:10px;letter-spacing:1.3px;color:#6b7280;font-weight:700}
+.emptyNote{font-size:11px;color:#8e95a8;text-align:center;padding:10px 4px}
+
+/* Lobby screen */
+.lobbyTopBar{height:auto;padding:4px 0 14px;border-bottom:1px solid #ffffff14;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.iconBtn{background:transparent;border:0;color:#cbd5e1;padding:6px;border-radius:8px;display:grid;place-items:center}
+.roomBadgeTitle{font-size:14px;color:#9ca3af}
+.roomBadgeTitle b{color:#fbbf24;letter-spacing:1px}
+.lobbyTopRight{display:flex;align-items:center;gap:10px}
+.startOrangeBtn{background:linear-gradient(90deg,#f59e0b,#ea580c);color:#fff;border:0;border-radius:9px;padding:8px 14px;font-size:12px;font-weight:800;display:flex;align-items:center;gap:6px}
+.waitBadge{background:#1d2230;color:#9ca3af;border:1px solid #ffffff16;border-radius:8px;padding:6px 10px;font-size:11px;font-weight:700}
+.wifiOk{color:#22c55e}
+.lobbyCards{display:flex;flex-direction:column;gap:12px;margin-top:14px}
+.lobbyCard{background:#14161f;border:1px solid #ffffff16;border-radius:14px;padding:14px}
+.lobbyCardHead{display:flex;align-items:center;justify-content:space-between;font-size:13px;font-weight:700;color:#f3f4f6;margin-bottom:11px}
+.lobbyCardHead>span:first-child{display:flex;align-items:center;gap:7px;color:#f59e0b}
+.selectedTeamPill{display:inline-flex;align-items:center;gap:6px;background:#1e2230;border:1px solid #ffffff18;border-radius:999px;padding:3px 10px 3px 4px;font-size:11px;font-weight:700;color:#fbbf24}
+.selectedTeamPill i{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:8px;font-weight:900}
+.inviteRow{display:flex;align-items:center;gap:7px}
+.inviteLinkInput{flex:1;min-width:0;background:#1b1e29;border:1px solid #ffffff14;color:#cbd5e1;border-radius:9px;padding:9px 10px;font-size:12px;outline:none}
+.squareIconBtn,.waIconBtn{width:36px;height:36px;border-radius:9px;border:0;display:grid;place-items:center;flex-shrink:0}
+.squareIconBtn{background:#232736;color:#e5e7eb}
+.waIconBtn{background:#16a34a;color:#fff}
+.shareAmberBtn{height:36px;padding:0 12px;border-radius:9px;border:0;background:#f59e0b;color:#111827;font-size:12px;font-weight:800;display:flex;align-items:center;gap:5px;flex-shrink:0}
+.tabsCard{padding:0;overflow:hidden}
+.lobbySubTabs{display:grid;grid-template-columns:1fr 1fr 1fr;border-bottom:1px solid #ffffff14}
+.lobbySubTabs button{background:none;border:0;color:#9ca3af;padding:12px 8px;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:6px}
+.lobbySubTabs button.active{color:#fff;background:#1d2130}
+.lobbySubTabs button.active.purple{background:#5b21b6;color:#fff}
+.countBadge{background:#262b3b;color:#e5e7eb;border-radius:6px;padding:2px 6px;font-size:11px}
+.managersTabList{padding:12px;display:flex;flex-direction:column;gap:8px}
+.managerRow{display:flex;align-items:center;gap:10px;background:#1a1d28;border:1px solid #ffffff10;border-radius:10px;padding:9px 11px}
+.miniTeamBadge{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:9px;font-weight:900;flex-shrink:0}
+.managerRow b{display:flex;align-items:center;gap:6px;font-size:12px}
+.managerRow em{font-style:normal;font-size:9px;background:#f59e0b22;color:#fbbf24;padding:1px 6px;border-radius:4px}
+.managerRow small{font-size:10px;color:#9ca3af}
+.chatBox{padding:12px}
+.chatMessages{max-height:180px;overflow-y:auto;display:flex;flex-direction:column;gap:6px;margin-bottom:10px}
+.chatLine{font-size:12px;color:#d1d5db;background:#1a1d28;padding:7px 10px;border-radius:8px}
+.chatLine b{color:#fbbf24}
+.chatLine small{color:#9ca3af;margin-left:4px}
+.chatForm{display:flex;gap:8px}
+.chatForm input{flex:1;background:#1a1d28;border:1px solid #ffffff18;color:#fff;border-radius:9px;padding:9px 11px;font-size:12px;outline:none}
+.chatForm button{width:38px;border:0;border-radius:9px;background:#7c3aed;color:#fff;display:grid;place-items:center}
+.settingsBody{padding:14px;display:flex;flex-direction:column;gap:12px}
+.settingBlock,.settingRow{background:#1a1d28;border:1px solid #ffffff10;border-radius:12px;padding:12px}
+.settingHead{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:700}
+.settingHead span{display:flex;align-items:center;gap:7px}
+.purpleText{color:#a78bfa}
+.settingHint{display:block;font-size:11px;color:#9ca3af;margin:5px 0 10px}
+.timerPills{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
+.timerPills button{background:#242838;border:1px solid #ffffff12;color:#cbd5e1;border-radius:8px;padding:9px 4px;font-size:12px;font-weight:700}
+.timerPills button.active{background:#7c3aed;border-color:#a78bfa;color:#fff}
+.settingRow{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.settingRow span{font-size:12px;font-weight:700;color:#e5e7eb}
+.inlineChoices{display:flex;gap:6px;flex-wrap:wrap}
+.inlineChoices button{background:#242838;border:1px solid #ffffff12;color:#cbd5e1;border-radius:7px;padding:6px 9px;font-size:11px;font-weight:700}
+.inlineChoices button.activeAmber{background:#452c0f;border-color:#f59e0b88;color:#fbbf24}
+.inlineChoices button.activeGreen{background:#123022;border-color:#10b98188;color:#34d399}
+
+/* Compact Live Auction Screen matching Screenshot 3 */
+.liveTopBar{height:auto;padding:4px 0 12px;border-bottom:1px solid #ffffff12;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.liveBarLeft{display:flex;align-items:center;gap:8px}
+.liveRoomCode{font:800 15px 'DM Sans',sans-serif;color:#fbbf24;letter-spacing:.8px}
+.liveOnlinePill{display:inline-flex;align-items:center;gap:5px;background:#10291d;border:1px solid #16a34a55;color:#4ade80;font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px}
+.liveOnlinePill i{width:6px;height:6px;border-radius:50%;background:#22c55e;display:block}
+.liveBarActions{display:flex;align-items:center;gap:6px}
+.sm{width:31px;height:31px;border-radius:8px;border:0;display:grid;place-items:center}
+.pauseIconBtn{background:#452c0f;color:#fbbf24;border:1px solid #f59e0b55}
+.skipIconBtn{background:#3b161d;color:#f87171;border:1px solid #ef444455}
+.soundIconBtn{background:#232736;color:#9ca3af}
+.soundIconBtn.on{background:#3b270d;color:#fbbf24;border:1px solid #f59e0b55}
+
+.liveBidCard{margin-top:12px;background:#14161f;border:1px solid #ffffff16;border-radius:14px;padding:14px}
+.livePlayerRow{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.livePlayerInfo{min-width:0;flex:1}
+.playerTagsRow{display:flex;align-items:center;gap:7px;margin-bottom:5px}
+.roleBadge{background:#3b2266;color:#c4b5fd;font-size:10px;font-weight:700;padding:3px 8px;border-radius:6px}
+.countryTag{font-size:11px;color:#cbd5e1;font-weight:600}
+.livePlayerName{font:800 20px/1.2 'DM Sans',sans-serif;margin:0;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.liveBidRight{display:flex;align-items:center;gap:9px;flex-shrink:0}
+.bidAmountCol{text-align:right}
+.bidAmountCol small{display:block;font-size:9px;color:#9ca3af;letter-spacing:.8px}
+.bidAmountCol b{font:800 18px 'DM Sans',sans-serif;color:#34d399;white-space:nowrap}
+.leadTeamCircle,.leadTeamEmpty{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font:800 10px 'DM Sans',sans-serif;flex-shrink:0}
+.leadTeamEmpty{border:1.5px dashed #ffffff2a;color:#64748b}
+.timerBox{position:relative;overflow:hidden;min-width:46px;height:46px;border-radius:10px;background:#2f1218;border:1px solid #ef444466;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 6px}
+.timerBox.urgent{background:#4c1118;border-color:#ff4d4f;box-shadow:0 0 14px #ef444444}
+.timerBox.paused{background:#2d2412;border-color:#f59e0b66}
+.timerBox b{font:800 18px/1 'DM Sans',sans-serif;color:#fca5a5}
+.timerBox.paused b{color:#fbbf24;font-size:14px}
+.timerBox small{font-size:8px;color:#f87171;letter-spacing:.7px;margin-top:2px}
+.timerBoxBar{position:absolute;left:0;bottom:0;height:3px;background:#ef4444;transition:width 60ms linear}
+
+.liveActionRow{display:flex;align-items:center;gap:10px;margin-top:13px}
+.purseInline{font-size:11px;color:#9ca3af;white-space:nowrap}
+.purseInline b{color:#34d399;font-size:12px}
+.bidOrangeBtn{flex:1;border:0;border-radius:10px;padding:12px 14px;background:linear-gradient(90deg,#f59e0b,#ea580c);color:#fff;font-size:14px;font-weight:800;letter-spacing:.4px;box-shadow:0 6px 20px #ea580c44}
+.bidOrangeBtn:disabled{opacity:.48;box-shadow:none;cursor:not-allowed}
+.poolToggleBtn{width:40px;height:40px;border-radius:10px;border:1px solid #ffffff16;background:#1c202d;color:#cbd5e1;display:grid;place-items:center;flex-shrink:0}
+.finishedCard{text-align:center}
+.finishedCard h3{margin:4px 0 6px;font-size:20px}
+.finishedCard p{margin:0;color:#9ca3af;font-size:12px}
+
+.liveTabsCard{margin-top:12px}
+.liveSubTabs{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid #ffffff14}
+.liveSubTabs button{background:none;border:0;color:#9ca3af;padding:12px 6px;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:6px;border-bottom:2px solid transparent}
+.liveSubTabs button.active{color:#fbbf24;border-bottom-color:#f59e0b;background:#ffffff04}
+
+.feedTabBody{padding:12px}
+.liveFeedList{max-height:280px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;margin-bottom:10px}
+.feedItem{display:flex;align-items:center;gap:7px;font-size:12px;color:#d1d5db;line-height:1.4}
+.feedItem.chat{background:#191c26;padding:6px 9px;border-radius:8px}
+.feedItem b{color:#fff}
+.feedIcon{flex-shrink:0}
+.feedIcon.join,.feedIcon.sold{color:#34d399}
+.feedIcon.bid,.feedIcon.start{color:#fbbf24}
+.feedIcon.settings{color:#a78bfa}
+.feedIcon.chat{color:#60a5fa}
+.feedIcon.info{color:#9ca3af}
+.miniChip{font-size:9px;font-weight:900;padding:2px 5px;border-radius:4px;flex-shrink:0}
+
+.squadsTabBody,.poolTabBody{padding:12px}
+.mySummaryStrip{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;background:#191c26;border:1px solid #ffffff12;border-radius:10px;padding:9px;margin-bottom:10px;text-align:center}
+.mySummaryStrip small{display:block;font-size:9px;color:#9ca3af}
+.mySummaryStrip b{font-size:12px;color:#fff}
+.greenText{color:#34d399 !important}
+.compactTeamsList{display:flex;flex-direction:column;gap:8px;max-height:300px;overflow-y:auto}
+.compactTeamCard{background:#191c26;border:1px solid #ffffff10;border-radius:10px;padding:9px 10px}
+.compactTeamCard.mine{border-color:#f59e0b66;background:#231e18}
+.compactTeamHead{display:flex;align-items:center;gap:9px}
+.compactTeamTitle{flex:1;min-width:0}
+.compactTeamTitle b{display:block;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.compactTeamTitle small{font-size:10px;color:#9ca3af}
+.squadPills{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px;padding-top:7px;border-top:1px solid #ffffff10}
+.squadPills span{background:#11141c;border:1px solid #ffffff14;border-radius:6px;padding:3px 7px;font-size:10px;color:#d1d5db}
+.squadPills b{color:#fbbf24;margin-left:3px}
+.compactSearch{margin:0 0 8px}
+
+/* Step 2 Mode Selection, Modals, SOLD Celebration, Confetti & Auction Stats */
+.modeTopRow{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid #ffffff12}
+.backLinkBtn{background:none;border:0;color:#cbd5e1;font-size:12px;font-weight:700;display:flex;align-items:center;gap:6px;padding:4px 0}
+.visGrid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:12px}
+.visCard{background:#181b25;border:1.5px solid #ffffff14;border-radius:11px;padding:11px;text-align:left;color:#cbd5e1}
+.visCard b{display:flex;align-items:center;gap:6px;font-size:13px;color:#fff;margin-bottom:3px}
+.visCard small{font-size:10px;color:#9ca3af;display:block}
+.visCard.active{border-color:#22c55e;background:#10291d}
+.visCard.active b{color:#4ade80}
+.modeList{display:flex;flex-direction:column;gap:9px}
+.modeOptionCard{width:100%;background:#181b25;border:1px solid #ffffff16;border-radius:12px;padding:12px;display:flex;align-items:center;gap:11px;text-align:left;color:#fff}
+.modeOptionCard:hover{border-color:#f59e0b88;background:#201d19}
+.modeIconBox{width:34px;height:34px;border-radius:9px;background:#3a2710;color:#fbbf24;display:grid;place-items:center;flex-shrink:0}
+.modeInfo b{display:flex;align-items:center;gap:7px;font-size:13px}
+.modeInfo small{display:block;font-size:10px;color:#9ca3af;margin-top:3px}
+.modePill{font-size:9px;background:#f59e0b22;color:#fbbf24;border:1px solid #f59e0b44;padding:2px 6px;border-radius:5px;font-weight:800}
+.modeTagAmber{font-size:11px;font-weight:800;background:#452c0f;color:#fbbf24;padding:4px 9px;border-radius:7px}
+
+.bidGreenBtn{flex:1;border:0;border-radius:10px;padding:12px 14px;background:linear-gradient(90deg,#16a34a,#22c55e);color:#fff;font-size:14px;font-weight:800;letter-spacing:.4px;box-shadow:0 6px 20px #16a34a44}
+.bidGreenBtn:disabled{opacity:.48;box-shadow:none;cursor:not-allowed}
+.whiteAmt{color:#fff !important}
+.greenAmt{color:#34d399 !important}
+.amberText{color:#fbbf24 !important}
+
+.soldCelebrationCard,.unsoldCelebrationCard{position:relative;overflow:hidden;margin-top:12px;border-radius:14px;padding:22px 16px;text-align:center}
+.soldCelebrationCard{background:linear-gradient(145deg,#12482c,#0c2e1d);border:1.5px solid #22c55e}
+.soldBigTitle{font:900 28px/1.1 'DM Sans',sans-serif;color:#4ade80;letter-spacing:1.2px}
+.soldBigAmount{font:800 22px 'DM Sans',sans-serif;color:#fff;margin:6px 0 8px}
+.soldTeamLine{display:inline-flex;align-items:center;gap:8px;font-size:15px;color:#fde047}
+.unsoldCelebrationCard{background:linear-gradient(145deg,#2a2320,#1c181a);border:1.5px solid #f9731688}
+.unsoldBigTitle{font:900 26px/1.1 'DM Sans',sans-serif;color:#fb923c;letter-spacing:1px}
+.unsoldSub{font-size:12px;color:#cbd5e1;margin-top:6px}
+
+.confettiWrap{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.confettiWrap i{position:absolute;top:-10px;width:7px;height:12px;border-radius:2px;animation:confettiFall 1.9s ease-out forwards}
+@keyframes confettiFall{
+  0%{transform:translateY(0) rotate(0deg);opacity:1}
+  100%{transform:translateY(160px) rotate(540deg);opacity:0}
+}
+
+.soldFeedCard{background:#181d29;border:1px solid #22c55e44;border-radius:10px;padding:9px 10px}
+.soldFeedHead{display:flex;align-items:center;gap:7px;font-size:12px;margin-bottom:6px}
+.soldTagGreen{margin-left:auto;font-size:9px;font-weight:900;background:#14532d;color:#4ade80;padding:2px 6px;border-radius:5px}
+.soldFeedBox{background:#11151f;border-left:3px solid #facc15;border-radius:6px;padding:7px 9px}
+.soldFeedBox b{display:block;font-size:12px;color:#fde047}
+.soldFeedBox small{display:block;font-size:10px;color:#cbd5e1;margin-top:3px}
+.feedIcon.unsold{color:#f87171}
+
+.squadStatBar{display:flex;justify-content:space-between;font-size:11px;color:#9ca3af;margin-top:8px;padding-top:8px;border-top:1px solid #ffffff10}
+.groupedSquad{margin-top:9px;padding-top:8px;border-top:1px solid #ffffff10}
+.boughtHead{font-size:11px;font-weight:700;color:#cbd5e1;margin-bottom:6px}
+.roleGroup{margin-bottom:6px}
+.roleGroup small{display:block;font-size:9px;color:#94a3b8;letter-spacing:.7px;margin-bottom:3px}
+.boughtRow{display:flex;justify-content:space-between;font-size:12px;padding:4px 8px;background:#12151e;border-radius:6px;margin-bottom:3px}
+.hostEm{background:#7c3aed33 !important;color:#c4b5fd !important}
+.osChip{display:inline-block;font-style:normal;font-size:9px;font-weight:800;background:#1e3a8a;color:#93c5fd;padding:1px 5px;border-radius:4px;margin-left:4px}
+
+.modalOverlay{position:fixed;inset:0;background:#000000aa;backdrop-filter:blur(4px);display:grid;place-items:center;padding:16px;z-index:50}
+.modalCard{width:100%;max-width:440px;background:#14161f;border:1px solid #ffffff20;border-radius:16px;box-shadow:0 24px 70px #000b;overflow:hidden}
+.confirmModal{padding:22px 18px;text-align:center}
+.confirmIcon{width:48px;height:48px;border-radius:50%;background:#3a2710;color:#f59e0b;display:grid;place-items:center;margin:0 auto 12px}
+.confirmModal h3{margin:0 0 8px;font-size:18px}
+.confirmModal p{margin:0;font-size:12px;color:#9ca3af;line-height:1.5}
+.confirmModal p span{display:block;margin-top:8px;color:#cbd5e1}
+.waitModalBtn{width:100%;margin-top:10px;background:#1f2432;border:1px solid #ffffff16;color:#e5e7eb;border-radius:12px;padding:12px;font-size:13px;font-weight:700}
+
+.statsModal{max-height:82vh;display:flex;flex-direction:column}
+.statsModalHead{display:flex;align-items:center;justify-content:space-between;padding:13px 15px;border-bottom:1px solid #ffffff14}
+.statsModalHead h3{margin:0;font-size:15px}
+.statsTabs{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid #ffffff14}
+.statsTabs button{background:none;border:0;color:#9ca3af;padding:10px 4px;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:4px;border-bottom:2px solid transparent}
+.statsTabs button.active{color:#fbbf24;border-bottom-color:#f59e0b;background:#ffffff05}
+.statsBody{overflow-y:auto;padding:12px 14px;flex:1}
+.statsList{display:flex;flex-direction:column;gap:8px}
+.statsRow{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#191d28;border:1px solid #ffffff10;border-radius:10px;padding:9px 11px}
+.statsRow b{display:block;font-size:13px;color:#fff}
+.statsRow small{display:block;font-size:10px;color:#9ca3af}
+.statsMeta{display:flex;align-items:center;gap:5px;margin-top:3px}
+.statsPrice{text-align:right;flex-shrink:0}
+.rankLeft{display:flex;align-items:center;gap:9px;min-width:0}
+.rankNum{width:22px;height:22px;border-radius:50%;background:#262b3b;color:#fbbf24;font-size:11px;font-weight:800;display:grid;place-items:center;flex-shrink:0}
+.statsSoldRight{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.topGroupLabel{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:800;color:#fbbf24;margin-bottom:2px}
+.emptyStatsState{padding:36px 12px;text-align:center;color:#9ca3af;display:flex;flex-direction:column;align-items:center;gap:6px}
+.emptyStatsState b{color:#fff;font-size:14px}
+
+.purseInline small{display:block;font-size:10px;color:#94a3b8;margin-top:2px}
+.compactTeamTitle em{font-style:normal;font-size:9px;background:#f59e0b22;color:#fbbf24;padding:1px 5px;border-radius:4px;margin-left:4px}
+.unclaimedEm{background:#33415555 !important;color:#94a3b8 !important}
+.teamDashboardGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:9px;padding-top:9px;border-top:1px solid #ffffff10;text-align:center}
+.teamDashboardGrid small{display:block;font-size:8px;color:#94a3b8;letter-spacing:.5px}
+.teamDashboardGrid b{display:block;font-size:11px;color:#fff;margin-top:2px}
+
+.managerRowInfo{flex:1;min-width:0}
+.kickBtn{margin-left:auto;background:#3b161d;border:1px solid #ef444455;color:#fca5a5;border-radius:7px;padding:5px 9px;font-size:11px;font-weight:700;display:inline-flex;align-items:center;gap:4px;flex-shrink:0}
+.kickBtn:hover{background:#7f1d1d;color:#fff}
+.endIconBtn{background:#58141c;color:#fca5a5;border:1px solid #ef444466}
+.endAuctionBtn{width:100%;margin-top:12px;border:0;border-radius:11px;padding:12px 14px;background:linear-gradient(90deg,#dc2626,#b91c1c);color:#fff;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:7px}
+.confirmIcon.danger{background:#451218;color:#f87171}
+.finishedActions{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+
+/* Post-Auction Cricket Tournament Styles */
+.tournWrap{margin-top:12px;display:flex;flex-direction:column;gap:12px}
+.tournHeaderCard{background:#14161f;border:1px solid #ffffff16;border-radius:14px;padding:14px}
+.tournHeadTop{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.tournEyebrow{font-size:10px;font-weight:800;letter-spacing:1.2px;color:#fbbf24}
+.tournTitle{margin:3px 0 0;font:800 20px/1.2 'DM Sans',sans-serif;color:#fff}
+.miniSquadBtn{background:#1e2230;border:1px solid #ffffff1a;color:#e5e7eb;border-radius:8px;padding:7px 11px;font-size:11px;font-weight:700;flex-shrink:0}
+.tournProgressBar{height:5px;background:#232838;border-radius:5px;overflow:hidden;margin-top:11px}
+.tournProgressBar i{display:block;height:100%;background:linear-gradient(90deg,#f59e0b,#22c55e);transition:width .3s ease}
+.tournControls{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
+.tournPlayBtn{flex:1;min-width:140px;border:0;border-radius:10px;padding:10px 12px;background:linear-gradient(90deg,#f59e0b,#ea580c);color:#fff;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:6px}
+.tournSecBtn{background:#1e2230;border:1px solid #ffffff1a;color:#e5e7eb;border-radius:10px;padding:10px 11px;font-size:11px;font-weight:700;display:flex;align-items:center;gap:5px}
+.tournWaitNote{width:100%;text-align:center;font-size:11px;color:#9ca3af;padding:6px 0}
+
+.trophyCard{position:relative;overflow:hidden;background:radial-gradient(circle at 50% 0%,#4b3610 0%,#181b25 65%);border:1.5px solid #f59e0b88;border-radius:16px;padding:18px 15px;text-align:center;box-shadow:0 16px 40px #f59e0b1a}
+.trophyGlow{width:62px;height:62px;border-radius:50%;margin:0 auto 10px;background:linear-gradient(145deg,#fde047,#d97706);color:#18181b;display:grid;place-items:center;box-shadow:0 0 28px #f59e0b66}
+.trophyLabel{display:inline-flex;align-items:center;gap:5px;font-size:10px;font-weight:900;letter-spacing:1.4px;color:#fde047;margin-bottom:10px}
+.trophyTeamRow{display:flex;align-items:center;justify-content:center;gap:11px;text-align:left}
+.trophyTeamRow h3{margin:0;font:800 18px/1.2 'DM Sans',sans-serif;color:#fff}
+.trophyTeamRow small{font-size:11px;color:#fde68a}
+.trophyMargin{margin-top:10px;font-size:12px;font-weight:700;color:#4ade80}
+.trophySubGrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px;padding-top:10px;border-top:1px solid #ffffff16}
+.trophySubGrid small{display:block;font-size:9px;color:#94a3b8}
+.trophySubGrid b{display:block;font-size:12px;color:#fff;margin-top:2px}
+
+.tournLogo{border-radius:50%;display:inline-grid;place-items:center;font-weight:900;flex-shrink:0;box-shadow:0 3px 10px #0004}
+.tournSubTabs{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid #ffffff14}
+.tournSubTabs button{background:none;border:0;color:#9ca3af;padding:11px 4px;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:5px;border-bottom:2px solid transparent}
+.tournSubTabs button.active{color:#fbbf24;border-bottom-color:#f59e0b;background:#ffffff05}
+.tournTabBody{padding:12px}
+
+.inspectNotice{display:flex;align-items:center;justify-content:space-between;background:#1e2230;border-radius:8px;padding:7px 10px;margin-bottom:9px;font-size:11px;color:#cbd5e1}
+.inspectNotice button{background:#f59e0b;color:#111827;border:0;border-radius:6px;padding:4px 8px;font-size:10px;font-weight:800}
+
+.scorecardCard{background:#181b25;border:1px solid #ffffff14;border-radius:12px;padding:12px}
+.scorecardHead{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.stageChip{font-size:10px;font-weight:800;color:#fbbf24;letter-spacing:.5px}
+.doneChip,.schedChip{font-size:9px;font-weight:800;padding:2px 7px;border-radius:5px}
+.doneChip{background:#14532d;color:#4ade80}
+.schedChip{background:#1e293b;color:#94a3b8}
+.inningsRow{display:flex;flex-direction:column;gap:8px}
+.innTeam{display:flex;align-items:center;gap:10px;background:#12151e;border:1px solid #ffffff10;border-radius:10px;padding:9px 10px}
+.innTeam.win{border-color:#22c55e66;background:#0e261a}
+.innTeam>div:nth-child(2){flex:1;min-width:0}
+.innTeam b{display:block;font-size:13px;color:#fff}
+.innTeam small{display:block;font-size:10px;color:#94a3b8}
+.innScore{text-align:right}
+.innScore b{font-size:16px;color:#fff}
+.marginBar{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-top:10px;padding:8px 10px;background:#11151f;border-radius:8px;font-size:11px;color:#4ade80}
+.pomTag{margin-left:auto;font-size:10px;color:#fde047;font-weight:700}
+.performersGrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.perfCol{background:#12151e;border-radius:9px;padding:8px}
+.perfTitle{font-size:10px;font-weight:800;color:#fbbf24;margin-bottom:5px}
+.perfRow{display:flex;justify-content:space-between;font-size:10px;color:#d1d5db;padding:2px 0}
+.perfRow.bowl{color:#93c5fd}
+.upcomingVs{display:flex;align-items:center;justify-content:space-around;padding:18px 8px}
+.vsSide{display:flex;flex-direction:column;align-items:center;gap:7px;font-size:12px}
+.vsPill{background:#232838;color:#fbbf24;font-size:11px;font-weight:900;padding:5px 10px;border-radius:999px}
+.nextMatchStrip{margin-top:10px;background:#181b25;border:1px solid #ffffff12;border-radius:10px;padding:9px 11px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.nextMatchStrip small{font-size:10px;color:#9ca3af;font-weight:700}
+.nextMatchTeams{display:flex;align-items:center;gap:6px;font-size:12px}
+
+.ptsTableWrap{overflow-x:auto}
+.ptsTable{width:100%;border-collapse:collapse;font-size:11px}
+.ptsTable th{text-align:left;color:#94a3b8;font-size:9px;letter-spacing:.7px;padding:7px 5px;border-bottom:1px solid #ffffff14}
+.ptsTable td{padding:8px 5px;border-bottom:1px solid #ffffff0c;color:#e2e8f0}
+.ptsTable tr.qualRow{background:#10231855}
+.ptsTable tr.mineRow{background:#3a271055}
+.ptsTable tr.cutRow td{border-bottom:2px dashed #22c55e88}
+.tblTeam{display:flex;align-items:center;gap:6px;font-weight:700}
+.qTag{font-style:normal;font-size:8px;font-weight:900;background:#16a34a;color:#fff;padding:1px 4px;border-radius:4px}
+.ptsCol{font-weight:800;color:#fbbf24 !important}
+.nrrPos{color:#4ade80 !important;font-weight:700}
+.nrrNeg{color:#f87171 !important;font-weight:700}
+.qualLegend{display:flex;align-items:center;gap:6px;margin-top:9px;font-size:10px;color:#94a3b8}
+
+.roundChips{display:flex;gap:5px;overflow-x:auto;padding-bottom:8px;margin-bottom:6px}
+.roundChips button{background:#1c202d;border:1px solid #ffffff14;color:#cbd5e1;border-radius:7px;padding:5px 9px;font-size:10px;font-weight:700;flex-shrink:0}
+.roundChips button.active{background:#f59e0b;color:#111827;border-color:#f59e0b}
+.fixturesList{max-height:330px;overflow-y:auto;display:flex;flex-direction:column;gap:7px}
+.fixtureItem{width:100%;text-align:left;background:#181b25;border:1px solid #ffffff12;border-radius:10px;padding:9px 10px;color:#fff}
+.fixtureItem.done{border-color:#22c55e33}
+.fixtureMeta{display:flex;justify-content:space-between;align-items:center;font-size:10px;color:#9ca3af;margin-bottom:6px;gap:8px}
+.winTag{color:#4ade80;font-weight:700}
+.fixtureTeams{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.fixtureTeams>div{display:flex;align-items:center;gap:6px;font-size:12px;color:#cbd5e1}
+.fixtureTeams>div.win{color:#fff;font-weight:800}
+.fixtureTeams b{margin-left:auto;color:#fbbf24}
+
+.top5Strip{background:#181b25;border:1px solid #ffffff14;border-radius:10px;padding:10px;margin-bottom:10px}
+.top5Title{display:flex;align-items:center;gap:5px;font-size:11px;font-weight:800;color:#fbbf24;margin-bottom:7px}
+.top5Badges{display:flex;flex-wrap:wrap;gap:6px}
+.top5Pill{display:inline-flex;align-items:center;gap:5px;background:#12151e;border:1px solid #ffffff14;border-radius:999px;padding:3px 9px 3px 6px;font-size:11px}
+.top5Pill span{font-size:9px;color:#94a3b8;font-weight:800}
+.bracketGrid{display:flex;flex-direction:column;gap:8px}
+.bracketNode{width:100%;text-align:left;background:#181b25;border:1px solid #ffffff14;border-radius:11px;padding:10px;color:#fff}
+.bracketNode.pending{opacity:.55}
+.bracketNode.done{border-color:#22c55e55}
+.bracketNode.grandFinal{border-color:#f59e0b88;background:#221c14}
+.bracketTitle{display:flex;justify-content:space-between;align-items:center;font-size:10px;font-weight:800;color:#fbbf24;margin-bottom:7px}
+.bracketEmpty{font-size:11px;color:#94a3b8}
+.bracketTeam{display:flex;align-items:center;gap:7px;font-size:12px;padding:4px 6px;border-radius:6px;color:#cbd5e1}
+.bracketTeam.winner{background:#14532d55;color:#4ade80;font-weight:800}
+.bracketTeam b{margin-left:auto}
+.bracketMargin{display:block;font-size:10px;color:#4ade80;margin-top:5px}
+
+/* Dynamic Participating-Team Knockout Bracket & BYE Styles */
+.tournSubTabs.threeCols{grid-template-columns:repeat(3,1fr)}
+.roundsStack{display:flex;flex-direction:column;gap:12px}
+.roundGroupCard{background:#12151e;border:1px solid #ffffff12;border-radius:12px;padding:10px}
+.roundGroupHead{display:flex;align-items:center;justify-content:space-between;font-size:12px;color:#fff;margin-bottom:8px}
+.byeHeadChip{font-size:9px;font-weight:900;background:#1e3a8a;color:#93c5fd;padding:2px 7px;border-radius:999px}
+.byesStrip{background:#181d2b;border:1px dashed #3b82f655;border-radius:9px;padding:8px;margin-bottom:8px}
+.byesStrip small{display:block;font-size:9px;font-weight:800;color:#93c5fd;letter-spacing:.7px;margin-bottom:6px}
+.byesList{display:flex;flex-wrap:wrap;gap:6px}
+.byePill{display:inline-flex;align-items:center;gap:5px;background:#11151f;border:1px solid #ffffff16;border-radius:999px;padding:3px 8px 3px 4px;font-size:10px;color:#e2e8f0}
+.bracketTeam.eliminated{opacity:.55;text-decoration:line-through;color:#f87171}
+
+.tournTeamsList{display:flex;flex-direction:column;gap:8px}
+.tournTeamRow{display:flex;align-items:center;gap:10px;background:#181b25;border:1px solid #ffffff12;border-radius:10px;padding:9px 10px}
+.tournTeamRow.mine{border-color:#f59e0b66;background:#231e18}
+.tournTeamRow.elimRow{opacity:.65}
+.tournTeamMeta{flex:1;min-width:0}
+.tournTeamMeta b{display:block;font-size:12px;color:#fff}
+.tournTeamMeta em{font-style:normal;font-size:9px;background:#f59e0b22;color:#fbbf24;padding:1px 5px;border-radius:4px;margin-left:4px}
+.tournTeamMeta small{display:block;font-size:10px;color:#94a3b8}
+.statusBadge{font-size:9px;font-weight:900;padding:3px 8px;border-radius:6px;flex-shrink:0}
+.statusBadge.alive{background:#14532d;color:#4ade80}
+.statusBadge.elim{background:#3f181c;color:#fca5a5}
+.statusBadge.champ{background:#78350f;color:#fde047;border:1px solid #f59e0b88}
+
+
+/* === Live Ball-by-Ball Cricket Gameplay === */
+.matchPlayWrap {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 12px;
+}
+
+.stadiumCard {
+  background: linear-gradient(180deg, rgba(16, 24, 43, 0.96), rgba(10, 15, 29, 0.98));
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  border-radius: 16px;
+  padding: 18px;
+  color: #f1f5f9;
+  box-shadow: 0 12px 32px rgba(2, 6, 23, 0.45);
+}
+
+.tossCard,
+.breakCard {
+  text-align: center;
+}
+
+.matchStagePill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(245, 158, 11, 0.16);
+  border: 1px solid rgba(245, 158, 11, 0.4);
+  color: #fbbf24;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.tossTeams {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  flex-wrap: wrap;
+  margin: 10px 0 16px;
+}
+
+.tossSide {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  min-width: 140px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: rgba(30, 41, 59, 0.65);
+  border: 1px solid rgba(148, 163, 184, 0.18);
+}
+
+.tossWonBox {
+  background: rgba(16, 185, 129, 0.12);
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  border-radius: 12px;
+  padding: 12px 16px;
+  margin: 12px auto 16px;
+  max-width: 520px;
+}
+
+.tossWinText {
+  font-weight: 700;
+  color: #6ee7b7;
+  margin-bottom: 10px;
+}
+
+.tossChoiceRow {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.xiPreviewGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 12px;
+  margin-top: 16px;
+  text-align: left;
+}
+
+.xiCol {
+  background: rgba(15, 23, 42, 0.75);
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  border-radius: 12px;
+  padding: 10px 12px;
+}
+
+.xiHead {
+  font-weight: 700;
+  font-size: 0.88rem;
+  color: #f8fafc;
+  padding-bottom: 6px;
+  margin-bottom: 6px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+}
+
+.xiRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 0;
+  font-size: 0.82rem;
+  color: #cbd5e1;
+}
+
+.targetCallout {
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: #fde68a;
+  margin: 10px 0 14px;
+}
+
+.matchResultHero {
+  text-align: center;
+  padding: 14px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.16), rgba(59, 130, 246, 0.14));
+  border: 1px solid rgba(52, 211, 153, 0.35);
+  margin-bottom: 14px;
+}
+
+.summaryBoth {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.fullCardBox {
+  background: rgba(15, 23, 42, 0.78);
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  border-radius: 12px;
+  padding: 12px;
+  overflow-x: auto;
+}
+
+.fullCardHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  color: #f8fafc;
+  padding-bottom: 8px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+}
+
+.scTable {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+  margin-bottom: 10px;
+}
+
+.scTable th,
+.scTable td {
+  padding: 6px 6px;
+  text-align: left;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+}
+
+.scTable th {
+  color: #94a3b8;
+  font-weight: 600;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+}
+
+.dismissTxt {
+  display: block;
+  font-size: 0.74rem;
+  color: #94a3b8;
+}
+
+.extrasLine,
+.fowLine {
+  font-size: 0.8rem;
+  color: #cbd5e1;
+  padding: 6px 8px;
+  border-radius: 8px;
+  background: rgba(30, 41, 59, 0.55);
+  margin-top: 6px;
+}
+
+.stadiumTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.freeHitPill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(239, 68, 68, 0.22);
+  border: 1px solid rgba(248, 113, 113, 0.6);
+  color: #fca5a5;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+}
+
+.crrPill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(56, 189, 248, 0.15);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  color: #7dd3fc;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.scoreBanner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(30, 41, 59, 0.9), rgba(15, 23, 42, 0.95));
+  border: 1px solid rgba(148, 163, 184, 0.22);
+}
+
+.scoreTeamLeft {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.scoreBigRight {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  font-size: 1.9rem;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.chaseBar {
+  margin-top: 10px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: rgba(245, 158, 11, 0.14);
+  border: 1px solid rgba(245, 158, 11, 0.32);
+  color: #fde68a;
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+.thisOverRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: rgba(15, 23, 42, 0.7);
+  border: 1px solid rgba(148, 163, 184, 0.14);
+}
+
+.ballPills {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.ballEmpty {
+  font-size: 0.8rem;
+  color: #94a3b8;
+}
+
+.ballChip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  height: 28px;
+  padding: 0 7px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  background: rgba(51, 65, 85, 0.85);
+  color: #e2e8f0;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+}
+
+.ballChip.w {
+  background: rgba(220, 38, 38, 0.85);
+  color: #ffffff;
+  border-color: #f87171;
+}
+
+.ballChip.bound {
+  background: rgba(16, 185, 129, 0.85);
+  color: #ffffff;
+  border-color: #34d399;
+}
+
+.ballChip.ext {
+  background: rgba(217, 119, 6, 0.85);
+  color: #ffffff;
+  border-color: #fbbf24;
+}
+
+.creaseGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.creaseBox {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(30, 41, 59, 0.65);
+  border: 1px solid rgba(148, 163, 184, 0.16);
+}
+
+.creaseBox.striker {
+  border-color: rgba(251, 191, 36, 0.55);
+  background: rgba(245, 158, 11, 0.12);
+}
+
+.creaseName {
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: #f8fafc;
+}
+
+.strikeStar {
+  color: #fbbf24;
+  margin-left: 4px;
+}
+
+.creaseNums {
+  font-size: 0.82rem;
+  color: #cbd5e1;
+  text-align: right;
+}
+
+.bowlerStrip {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid rgba(148, 163, 184, 0.18);
+}
+
+.bowlerFigs {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: #cbd5e1;
+}
+
+.bowlerPicker {
+  margin-top: 12px;
+  padding: 12px;
+  border-radius: 12px;
+  background: rgba(59, 130, 246, 0.12);
+  border: 1px solid rgba(96, 165, 250, 0.35);
+}
+
+.bowlerChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.playControlsBox {
+  margin-top: 12px;
+  padding: 12px;
+  border-radius: 12px;
+  background: rgba(30, 41, 59, 0.55);
+  border: 1px solid rgba(148, 163, 184, 0.18);
+}
+
+.tacticRow {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.tacticCol {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.tacticPills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.activeBowl {
+  border-color: #38bdf8 !important;
+  background: rgba(56, 189, 248, 0.2) !important;
+  color: #e0f2fe !important;
+}
+
+.ballActionsRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.commList {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 360px;
+  overflow-y: auto;
+  margin-top: 8px;
+}
+
+.commRow {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: rgba(15, 23, 42, 0.65);
+  border: 1px solid rgba(148, 163, 184, 0.12);
+  font-size: 0.83rem;
+}
+
+.commRow.wkt {
+  background: rgba(220, 38, 38, 0.14);
+  border-color: rgba(248, 113, 113, 0.35);
+}
+
+.commRow.bnd {
+  background: rgba(16, 185, 129, 0.12);
+  border-color: rgba(52, 211, 153, 0.3);
+}
+
+.commOver {
+  font-weight: 700;
+  color: #93c5fd;
+  min-width: 44px;
+}
+
+.commText {
+  color: #e2e8f0;
+  line-height: 1.35;
+}
+
+
+/* === Interactive Pitch Arena, Squad Setup & Turn Controls === */
+.pitchArenaWrap {
+  margin-top: 12px;
+}
+
+.pitchSvgCard {
+  background: rgba(9, 14, 26, 0.9);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  border-radius: 14px;
+  padding: 10px;
+}
+
+.pitchSvg {
+  width: 100%;
+  max-height: 250px;
+  display: block;
+}
+
+@keyframes bowlerRunKf {
+  0% {
+    transform: translateY(-10px);
+  }
+  100% {
+    transform: translateY(18px);
+  }
+}
+
+.bowlerRunAnim {
+  animation: bowlerRunKf 0.55s ease-out forwards;
+}
+
+@keyframes batterSwingKf {
+  0% {
+    transform: rotate(0deg);
+    transform-origin: 160px 178px;
+  }
+  45% {
+    transform: rotate(-28deg);
+    transform-origin: 160px 178px;
+  }
+  100% {
+    transform: rotate(10deg);
+    transform-origin: 160px 178px;
+  }
+}
+
+.batterSwingAnim {
+  animation: batterSwingKf 0.5s ease-out forwards;
+}
+
+.pitchStatusRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.pitchBanner {
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 0.79rem;
+  font-weight: 700;
+  background: rgba(51, 65, 85, 0.65);
+  color: #e2e8f0;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+}
+
+.pitchBanner.deliver {
+  background: rgba(245, 158, 11, 0.18);
+  border-color: rgba(251, 191, 36, 0.45);
+  color: #fde68a;
+}
+
+.pitchBanner.inplay {
+  background: rgba(56, 189, 248, 0.2);
+  border-color: rgba(56, 189, 248, 0.45);
+  color: #7dd3fc;
+}
+
+.pitchBanner.wicket {
+  background: rgba(220, 38, 38, 0.22);
+  border-color: rgba(248, 113, 113, 0.5);
+  color: #fca5a5;
+}
+
+.lastBallPill {
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  background: rgba(30, 41, 59, 0.85);
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  color: #e2e8f0;
+}
+
+.lastBallPill.wkt {
+  background: rgba(220, 38, 38, 0.85);
+  border-color: #f87171;
+  color: #ffffff;
+}
+
+.lastBallPill.bnd {
+  background: rgba(16, 185, 129, 0.85);
+  border-color: #34d399;
+  color: #ffffff;
+}
+
+.tossMetaNote {
+  font-size: 0.8rem;
+  color: #cbd5e1;
+}
+
+.xiToolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 10px 0;
+  font-size: 0.84rem;
+  color: #cbd5e1;
+}
+
+.xiToolBtns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.xiEditRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 6px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+}
+
+.xiPlayerInfo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.xiPlayerInfo b {
+  display: block;
+  font-size: 0.84rem;
+  color: #f8fafc;
+}
+
+.xiPlayerInfo small {
+  font-size: 0.73rem;
+  color: #94a3b8;
+}
+
+.xiPos {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  background: rgba(51, 65, 85, 0.8);
+  color: #f1f5f9;
+  font-size: 0.74rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.xiRowActions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.wkChip {
+  padding: 2px 7px;
+  border-radius: 6px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  background: rgba(51, 65, 85, 0.7);
+  color: #cbd5e1;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  cursor: pointer;
+}
+
+.wkChip.active {
+  background: rgba(245, 158, 11, 0.28);
+  border-color: #fbbf24;
+  color: #fde68a;
+}
+
+.orderBtn,
+.remBtn,
+.addSubBtn {
+  padding: 4px 7px;
+  border-radius: 6px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  background: rgba(30, 41, 59, 0.85);
+  color: #e2e8f0;
+  cursor: pointer;
+}
+
+.remBtn {
+  background: rgba(220, 38, 38, 0.22);
+  border-color: rgba(248, 113, 113, 0.4);
+  color: #fca5a5;
+}
+
+.addSubBtn {
+  background: rgba(16, 185, 129, 0.2);
+  border-color: rgba(52, 211, 153, 0.4);
+  color: #6ee7b7;
+}
+
+.orderBtn:disabled,
+.addSubBtn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.turnHeader {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+  font-size: 0.88rem;
+  color: #f8fafc;
+}
+
+.deliveryCueBadge {
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  background: rgba(245, 158, 11, 0.2);
+  border: 1px solid rgba(251, 191, 36, 0.45);
+  color: #fde68a;
+}
+
+.turnSelect {
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 9px;
+  background: rgba(15, 23, 42, 0.9);
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  color: #f1f5f9;
+  font-size: 0.84rem;
+}
+
+.bowlerGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 8px;
+}
+
+.bowlerCardBtn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  padding: 9px 11px;
+  border-radius: 10px;
+  background: rgba(15, 23, 42, 0.85);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  color: #f1f5f9;
+  cursor: pointer;
+  text-align: left;
+}
+
+.bowlerCardBtn small {
+  font-size: 0.74rem;
+  color: #94a3b8;
+}
+
+.bowlerCardBtn.disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  border-color: rgba(148, 163, 184, 0.2);
+}
+
+.capTag {
+  font-size: 0.68rem;
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: rgba(239, 68, 68, 0.22);
+  color: #fca5a5;
+}
+
+.tacticPills.nineGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(128px, 1fr));
+  gap: 7px;
+  margin-bottom: 10px;
+}
+
+.tacticPills.nineGrid button {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: rgba(15, 23, 42, 0.85);
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  color: #e2e8f0;
+  text-align: left;
+  cursor: pointer;
+}
+
+.tacticPills.nineGrid button b {
+  font-size: 0.82rem;
+}
+
+.tacticPills.nineGrid button small {
+  font-size: 0.7rem;
+  color: #94a3b8;
+}
+
+.tacticPills.nineGrid button.active {
+  border-color: #22c55e;
+  background: rgba(34, 197, 94, 0.2);
+  color: #dcfce7;
+}
+
+.aiTurnBar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: rgba(99, 102, 241, 0.14);
+  border: 1px solid rgba(129, 140, 248, 0.35);
+  color: #c7d2fe;
+}
+
+.tournSubTabs.fourCols {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.subSwapPanel {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 10px;
+  padding: 10px;
+  border-radius: 10px;
+  background: rgba(30, 41, 59, 0.65);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+}
+
+@media (max-width: 640px) {
+  .tacticPills.nineGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .tournSubTabs.fourCols {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .scoreBigRight {
+    font-size: 1.5rem;
+  }
+}
+
+
+/* === Pitch Placement Map, Live Timing Gauge & Sliders === */
+.clickablePitch {
+  cursor: crosshair;
+}
+
+.timingBarWrap {
+  margin-top: 8px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: rgba(15, 23, 42, 0.85);
+  border: 1px solid rgba(56, 189, 248, 0.3);
+}
+
+.timingBarLabels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: #94a3b8;
+  margin-bottom: 4px;
+}
+
+.timingBarLabels .perfLbl {
+  color: #4ade80;
+}
+
+.timingTrack {
+  position: relative;
+  height: 12px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(239, 68, 68, 0.35), rgba(245, 158, 11, 0.4) 30%, rgba(34, 197, 94, 0.65) 50%, rgba(245, 158, 11, 0.4) 70%, rgba(239, 68, 68, 0.35));
+  overflow: hidden;
+}
+
+.timingSweetZone {
+  position: absolute;
+  left: 38%;
+  width: 24%;
+  top: 0;
+  bottom: 0;
+  border-left: 1px dashed rgba(255, 255, 255, 0.6);
+  border-right: 1px dashed rgba(255, 255, 255, 0.6);
+}
+
+.timingCursor {
+  position: absolute;
+  top: -1px;
+  width: 6px;
+  height: 14px;
+  margin-left: -3px;
+  border-radius: 3px;
+  background: #ffffff;
+  box-shadow: 0 0 8px #38bdf8;
+}
+
+.bowlSlidersGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 10px;
+  margin: 8px 0 12px;
+}
+
+.sliderBox {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  font-size: 0.78rem;
+  color: #cbd5e1;
+}
+
+.sliderBox input[type="range"] {
+  width: 100%;
+  accent-color: #f59e0b;
+  cursor: pointer;
+}
+
+.swingCtaWrap {
+  margin-bottom: 10px;
+}
+
+.swingBigBtn {
+  width: 100%;
+  padding: 13px 16px;
+  border-radius: 12px;
+  border: 2px solid #4ade80;
+  background: linear-gradient(135deg, #16a34a, #15803d);
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(22, 163, 74, 0.45);
+}
+
+.swingBigBtn small {
+  font-weight: 600;
+  opacity: 0.88;
+  font-size: 0.78rem;
+}
+
+
+/* === Multi-Camera Switcher, Bowling Lines, Fielding Restrictions & Reconnect === */
+.reconnPill {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  background: rgba(245, 158, 11, 0.22);
+  border: 1px solid rgba(251, 191, 36, 0.55);
+  color: #fde68a;
+  margin-left: 6px;
+}
+
+.cameraBar {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+
+.cameraBar button {
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  background: rgba(30, 41, 59, 0.8);
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  color: #cbd5e1;
+  cursor: pointer;
+}
+
+.cameraBar button.active {
+  background: rgba(56, 189, 248, 0.2);
+  border-color: #38bdf8;
+  color: #e0f2fe;
+}
+
+.lineRow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 9px;
+}
+
+.lineRow small {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #94a3b8;
+}
+
+.linePills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.linePills button {
+  padding: 5px 10px;
+  border-radius: 8px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  background: rgba(15, 23, 42, 0.85);
+  border: 1px solid rgba(148, 163, 184, 0.26);
+  color: #cbd5e1;
+  cursor: pointer;
+}
+
+.tournSubTabs.fiveCols {
+  grid-template-columns: repeat(5, 1fr);
+}
+
+.ppStatusBar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 8px 11px;
+  border-radius: 10px;
+  background: rgba(59, 130, 246, 0.14);
+  border: 1px solid rgba(96, 165, 250, 0.35);
+  font-size: 0.8rem;
+  color: #dbeafe;
+  margin-bottom: 10px;
+}
+
+.ppBadge {
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: rgba(16, 185, 129, 0.2);
+  color: #6ee7b7;
+  font-size: 0.74rem;
+}
+
+.ppBadge.warn {
+  background: rgba(239, 68, 68, 0.25);
+  color: #fca5a5;
+}
+
+.fieldPresetRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 10px;
+}
+
+.fieldSlotsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+  gap: 8px;
+}
+
+.fieldSlotCard {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 9px;
+  border-radius: 10px;
+  background: rgba(15, 23, 42, 0.78);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  font-size: 0.78rem;
+  color: #cbd5e1;
+}
+
+.fieldSlotCard.selected {
+  border-color: #fbbf24;
+  background: rgba(245, 158, 11, 0.12);
+}
+
+.fieldSlotHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  color: #f8fafc;
+}
+
+.fieldSlotHead small {
+  font-size: 0.68rem;
+  color: #94a3b8;
+}
+
+@media (max-width: 640px) {
+  .tournSubTabs.fiveCols {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+
+/* === Custom Match Overs Selection UI === */
+.oversSelectBar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+  padding: 9px 12px;
+  border-radius: 12px;
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+}
+
+.oversSelectBar small {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #cbd5e1;
+}
+
+.oversPresetPills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.oversPresetPills button {
+  padding: 5px 10px;
+  border-radius: 8px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  background: rgba(30, 41, 59, 0.85);
+  border: 1px solid rgba(148, 163, 184, 0.26);
+  color: #e2e8f0;
+  cursor: pointer;
+}
+
+.oversPresetPills button.active {
+  background: rgba(245, 158, 11, 0.25);
+  border-color: #f59e0b;
+  color: #fde68a;
+}
+
+.oversPresetPills button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.oversRuleNote {
+  margin-left: auto;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: #7dd3fc;
+}
+
+.oversSetupBox {
+  padding: 12px;
+  border-radius: 12px;
+  background: rgba(30, 41, 59, 0.68);
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  margin-bottom: 12px;
+}
+
+.oversSetupHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.oversSetupHead b {
+  display: block;
+  font-size: 0.88rem;
+  color: #f8fafc;
+}
+
+.oversSetupHead small {
+  font-size: 0.76rem;
+  color: #94a3b8;
+}
+
+.oversLockPill {
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.73rem;
+  font-weight: 700;
+  background: rgba(245, 158, 11, 0.2);
+  border: 1px solid rgba(251, 191, 36, 0.45);
+  color: #fde68a;
+}
+
+.oversLockPill.locked {
+  background: rgba(16, 185, 129, 0.2);
+  border-color: rgba(52, 211, 153, 0.45);
+  color: #6ee7b7;
+}
+
+.oversSetupActions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.customOversRow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.customOversRow input[type="number"] {
+  width: 72px;
+  padding: 6px 9px;
+  border-radius: 8px;
+  background: rgba(15, 23, 42, 0.9);
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  color: #f8fafc;
+  font-size: 0.84rem;
+}
+
+
+/* === Accounts, Lobby Ready, Match Settings, Replays, Awards & Profiles === */
+.accountBar {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 12px;
+}
+
+.accountSignedIn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(16, 185, 129, 0.14);
+  border: 1px solid rgba(52, 211, 153, 0.35);
+  color: #a7f3d0;
+  font-size: 0.78rem;
+}
+
+.accountBtns {
+  display: flex;
+  gap: 8px;
+}
+
+.authForm {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 8px;
+}
+
+.readyToggleBtn {
+  padding: 6px 11px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  background: rgba(30, 41, 59, 0.9);
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  color: #cbd5e1;
+  cursor: pointer;
+}
+
+.readyToggleBtn.on {
+  background: rgba(16, 185, 129, 0.22);
+  border-color: #34d399;
+  color: #6ee7b7;
+}
+
+.readyDotBadge {
+  font-size: 0.65rem;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: rgba(100, 116, 139, 0.3);
+  color: #cbd5e1;
+  margin-left: 6px;
+}
+
+.readyDotBadge.ok {
+  background: rgba(16, 185, 129, 0.25);
+  color: #6ee7b7;
+}
+
+.playerStyleSub {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.74rem;
+  color: #94a3b8;
+}
+
+.matchSettingsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.settingSelectBox {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.settingSelectBox small {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #94a3b8;
+}
+
+.replayBar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 8px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+}
+
+.hlChip {
+  padding: 4px 9px;
+  border-radius: 999px;
+  font-size: 0.73rem;
+  font-weight: 700;
+  cursor: pointer;
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  background: rgba(30, 41, 59, 0.85);
+  color: #f1f5f9;
+}
+
+.hlChip.wkt {
+  background: rgba(220, 38, 38, 0.25);
+  border-color: #f87171;
+  color: #fca5a5;
+}
+
+.hlChip.bnd {
+  background: rgba(16, 185, 129, 0.22);
+  border-color: #34d399;
+  color: #6ee7b7;
+}
+
+.qualRow {
+  background: rgba(16, 185, 129, 0.08);
+}
+
+.qTag {
+  font-size: 0.65rem;
+  font-weight: 800;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: rgba(16, 185, 129, 0.25);
+  color: #6ee7b7;
+}
+
+.awardsCardsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: 8px;
+}
+
+.awardCard {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px;
+  border-radius: 10px;
+  background: rgba(15, 23, 42, 0.85);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+}
+
+.awardCard small {
+  font-size: 0.7rem;
+  font-weight: 800;
+  color: #94a3b8;
+}
+
+.awardCard b {
+  font-size: 0.84rem;
+  color: #f8fafc;
+}
+
+.awardCard.orange {
+  border-color: rgba(249, 115, 22, 0.55);
+  background: rgba(249, 115, 22, 0.14);
+}
+
+.awardCard.purple {
+  border-color: rgba(168, 85, 247, 0.55);
+  background: rgba(168, 85, 247, 0.14);
+}
+
+.historyListBox {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.historyRowBtn {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  width: 100%;
+  padding: 9px 11px;
+  border-radius: 10px;
+  background: rgba(15, 23, 42, 0.78);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  color: #f1f5f9;
+  text-align: left;
+  cursor: pointer;
+}
+
+.historyRowBtn b {
+  display: block;
+  font-size: 0.82rem;
+}
+
+.historyRowBtn small {
+  font-size: 0.72rem;
+  color: #94a3b8;
+}
+
+.historyMargin {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #6ee7b7;
+}
+
+.profileBody {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 8px;
+}
+
+.profileMetaRow {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.8rem;
+  color: #cbd5e1;
+}
+
+.profileStatsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.profileStatsGrid div {
+  padding: 8px;
+  border-radius: 8px;
+  background: rgba(15, 23, 42, 0.85);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  text-align: center;
+}
+
+.profileStatsGrid small {
+  display: block;
+  font-size: 0.68rem;
+  color: #94a3b8;
+}
+
+.profileStatsGrid b {
+  font-size: 0.92rem;
+  color: #f8fafc;
+}
+
+.teamPreviewStrip {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+}
+
+.homeSquadPreviewBox {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(126px, 1fr));
+  gap: 6px;
+  margin-top: 8px;
+  max-height: 170px;
+  overflow-y: auto;
+  padding: 6px;
+  border-radius: 10px;
+  background: rgba(15, 23, 42, 0.75);
+  border: 1px solid rgba(148, 163, 184, 0.18);
+}
+
+.homeSquadChip {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  background: rgba(30, 41, 59, 0.85);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  text-align: left;
+  color: #f8fafc;
+}
+
+.homeSquadChip.pickable {
+  cursor: pointer;
+}
+
+.homeSquadChip.picked {
+  border-color: #22c55e;
+  background: rgba(22, 163, 74, 0.2);
+}
+
+.homeSquadChip b {
+  font-size: 0.74rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.homeSquadChip small {
+  font-size: 0.65rem;
+  color: #94a3b8;
+}
+
+.homeCtaStack {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.auctionEntryBtn {
+  margin-top: 0;
+}
+
+.directMatchCard {
+  border-color: rgba(249, 115, 22, 0.42);
+}
+
+.directOversRow {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.directOversRow small,
+.directOppPick small {
+  font-size: 0.72rem;
+  color: #cbd5e1;
+  font-weight: 600;
+}
+
+.directOppPick {
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.directSquadBlock {
+  margin-top: 10px;
+}
+
+.directSquadTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.78rem;
+  color: #e2e8f0;
+}
+
+.batterPreStanceBox {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed rgba(148, 163, 184, 0.28);
+}
+
+.miniShotChip {
+  padding: 4px 8px;
+  border-radius: 7px;
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  background: rgba(15, 23, 42, 0.7);
+  color: #cbd5e1;
+  font-size: 0.68rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.miniShotChip.active {
+  border-color: #38bdf8;
+  background: rgba(56, 189, 248, 0.2);
+  color: #e0f2fe;
+}
+
+.auctionLockNote {
+  padding: 9px 12px;
+  border-radius: 10px;
+  background: rgba(245, 158, 11, 0.12);
+  border: 1px solid rgba(245, 158, 11, 0.32);
+  color: #fde68a;
+  font-size: 0.78rem;
+  text-align: center;
+}
+
+.postAuctionMatchPicker {
+  margin-top: 8px;
+  padding: 10px;
+  border-radius: 10px;
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+}
+
+.pickerHeadRow {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-bottom: 8px;
+}
+
+.pickerHeadRow b {
+  font-size: 0.82rem;
+  color: #e0f2fe;
+}
+
+.pickerHeadRow small {
+  font-size: 0.7rem;
+  color: #94a3b8;
+}
+
+.matchTeamPickGrid {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 8px;
+  align-items: end;
+}
+
+.pickerCol {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.pickerCol small {
+  font-size: 0.68rem;
+  color: #94a3b8;
+  font-weight: 600;
+}
+
+.vsSmall {
+  padding: 6px 8px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #f97316;
+  text-align: center;
+}
+
+.ballDistHud {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 5px;
+  font-size: 0.74rem;
+  color: #cbd5e1;
+}
+
+.ballDistHud b {
+  color: #ffffff;
+}
+
+.zoneLiveTag {
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+.zoneLiveTag.early {
+  background: rgba(245, 158, 11, 0.2);
+  color: #fcd34d;
+  border: 1px solid rgba(245, 158, 11, 0.45);
+}
+
+.zoneLiveTag.perfect {
+  background: rgba(34, 197, 94, 0.25);
+  color: #86efac;
+  border: 1px solid rgba(34, 197, 94, 0.7);
+}
+
+.zoneLiveTag.late {
+  background: rgba(239, 68, 68, 0.22);
+  color: #fca5a5;
+  border: 1px solid rgba(239, 68, 68, 0.5);
+}
+
+.timingTrack.synced {
+  height: 14px;
+  background: linear-gradient(
+    90deg,
+    rgba(245, 158, 11, 0.45) 0%,
+    rgba(245, 158, 11, 0.35) 63%,
+    rgba(34, 197, 94, 0.75) 64%,
+    rgba(34, 197, 94, 0.75) 80%,
+    rgba(239, 68, 68, 0.5) 81%,
+    rgba(239, 68, 68, 0.55) 100%
+  );
+}
+
+.timingSweetZone.synced {
+  left: 64%;
+  width: 16%;
+  border-left: 2px solid #86efac;
+  border-right: 2px solid #86efac;
+  background: rgba(34, 197, 94, 0.22);
+}
+
+.timingCursor.hit {
+  background: #4ade80;
+  box-shadow: 0 0 12px #22c55e;
+  transform: scaleX(1.3);
+}
+
+.timingVerdictBanner {
+  margin-top: 8px;
+  padding: 7px 10px;
+  border-radius: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.76rem;
+}
+
+.timingVerdictBanner.early {
+  background: rgba(245, 158, 11, 0.16);
+  border: 1px solid rgba(245, 158, 11, 0.45);
+  color: #fde68a;
+}
+
+.timingVerdictBanner.perfect {
+  background: rgba(34, 197, 94, 0.2);
+  border: 1px solid rgba(34, 197, 94, 0.65);
+  color: #bbf7d0;
+}
+
+.timingVerdictBanner.late {
+  background: rgba(239, 68, 68, 0.18);
+  border: 1px solid rgba(239, 68, 68, 0.48);
+  color: #fecaca;
+}
+
+.dockedSwingBar {
+  margin-top: 8px;
+}

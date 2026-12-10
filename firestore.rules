@@ -1,0 +1,11 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /rooms/{roomId} {
+      // Prototype rules for a public friend-game. For a production launch,
+      // move auction mutations to trusted Cloud Functions and validate membership.
+      allow read, create, update: if true;
+      allow delete: if false;
+    }
+  }
+}
