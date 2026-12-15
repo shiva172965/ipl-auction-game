@@ -1,5 +1,5 @@
 import crypto from "node:crypto";
-import { BlobPreconditionFailedError, get, list, put } from "@vercel/blob";
+import { BlobPreconditionFailedError, get, head, list, put } from "@vercel/blob";
 import { normalizeRoomCode, reconcileRoomTimers } from "../roomEngine.js";
 
 export function jsonResponse(body, status = 200) {
@@ -21,11 +21,18 @@ async function readStreamJson(res) {
 export async function readRoomFromBlob(roomCode) {
   const cleanCode = normalizeRoomCode(roomCode);
   if (!cleanCode || !/^[A-Z0-9]+$/.test(cleanCode)) return { room: null, etag: null };
+  const pathname = `rooms/${cleanCode}.json`;
   try {
-    const res = await get(`rooms/${cleanCode}.json`, { access: "private", useCache: false });
+    const [res, meta] = await Promise.all([
+      get(pathname, { access: "private", useCache: false }),
+      head(pathname).catch((e) => {
+        if (e?.name === "BlobNotFoundError" || e?.status === 404) return null;
+        return null;
+      })
+    ]);
     if (!res || res.statusCode === 404) return { room: null, etag: null };
     const room = await readStreamJson(res);
-    return { room, etag: res.blob?.etag || null };
+    return { room, etag: meta?.etag || null };
   } catch (err) {
     if (err?.name === "BlobNotFoundError" || err?.status === 404) return { room: null, etag: null };
     throw err;
@@ -75,7 +82,11 @@ export async function runRoomTransaction(roomCode, handler) {
         const saved = await writeRoomToBlob(cleanCode, outcome.saveRoom, etag);
         return { ...outcome, etag: saved.etag };
       } catch (err) {
-        if (err instanceof BlobPreconditionFailedError && attempt < 3) continue;
+        const isConflict =
+          err instanceof BlobPreconditionFailedError ||
+          err?.name === "BlobPreconditionFailedError" ||
+          /ETag mismatch/i.test(err?.message || "");
+        if (isConflict && attempt < 3) continue;
         throw err;
       }
     }
