@@ -3,9 +3,9 @@ import { createRoot } from "react-dom/client";
 import {
   createRoomDoc,
   DEFAULT_PURSE,
+  getServerInfo,
   getShareOrigin,
   getStoredAccount,
-  hasServerApi,
   isLocalMode,
   listActiveRooms,
   loginAccount,
@@ -214,7 +214,7 @@ function App() {
   const [showStatsModal, setShowStatsModal] = useState(false);
   const [statsTab, setStatsTab] = useState("up");
   const [connState, setConnState] = useState("connected");
-  const [usingServer, setUsingServer] = useState(false);
+  const [serverInfo, setServerInfo] = useState({ available: false, realtime: "local", cloud: false });
   const lastBeepSecRef = useRef(null);
 
   function saveRoomSession(codeStr, payload) {
@@ -261,7 +261,7 @@ function App() {
   }, [room?.activity, room?.chat]);
 
   useEffect(() => {
-    hasServerApi().then(setUsingServer);
+    getServerInfo().then(setServerInfo);
     const pathMatch = location.pathname.match(/\/room\/([^\s/?#]+)/i);
     const queryCode = new URLSearchParams(location.search).get("room");
     const c = normalizeRoomCode(pathMatch?.[1] || queryCode);
@@ -374,8 +374,8 @@ function App() {
     if (!isHost || !activeRoom || !current) return;
     let cancelled = false;
     let timer = null;
-    hasServerApi().then((usingServer) => {
-      if (cancelled || usingServer) return;
+    getServerInfo().then((info) => {
+      if (cancelled || (info.available && info.realtime === "sse")) return;
       if (current.status === "live" && !current.paused && current.bidEndsAt) {
         const delay = Math.max(0, current.bidEndsAt - (Date.now() + clockOffset)) + 50;
         timer = setTimeout(() => {
@@ -398,8 +398,8 @@ function App() {
     if (!isHost || !activeRoom || room?.status !== "finished" || !tourn?.autoRun || tourn.stage === "completed") return;
     let cancelled = false;
     let timer = null;
-    hasServerApi().then((usingServer) => {
-      if (cancelled || usingServer) return;
+    getServerInfo().then((info) => {
+      if (cancelled || (info.available && info.realtime === "sse")) return;
       timer = setTimeout(() => {
         performRoomAction(activeRoom, { type: "tournamentStep", uid, mode: "next" }).catch(() => {});
       }, TOURNAMENT_STEP_MS);
@@ -1011,9 +1011,11 @@ function App() {
           <div className="homeFoot">
             {!isLocalMode
               ? "FIREBASE MULTIPLAYER"
-              : usingServer
-                ? "LOCAL WI-FI REAL-TIME SERVER"
-                : "LOCAL DEVICE ONLY — ADD FIREBASE KEYS FOR ONLINE MULTIPLAYER"}
+              : serverInfo.available && serverInfo.cloud
+                ? "VERCEL CLOUD MULTIPLAYER"
+                : serverInfo.available
+                  ? "LOCAL WI-FI REAL-TIME SERVER"
+                  : "LOCAL DEVICE ONLY — ADD FIREBASE KEYS FOR ONLINE MULTIPLAYER"}
           </div>
         </div>
       </div>

@@ -16,8 +16,17 @@ export const TOURNAMENT_STEP_MS = 3000;
 export const isLocalMode = !firebaseReady;
 
 const localListeners = new Map();
+const pollTriggers = new Map();
 const channel = typeof BroadcastChannel !== "undefined" ? new BroadcastChannel(CHANNEL_NAME) : null;
-let serverApiAvailable = null;
+let serverInfoCache = null;
+
+function triggerRoomPoll(roomCode) {
+  const clean = normalizeRoomCode(roomCode);
+  const fns = pollTriggers.get(clean);
+  fns?.forEach((fn) => {
+    try { fn(); } catch {}
+  });
+}
 
 export function normalizeRoomCode(roomCode) {
   return String(roomCode || "").trim().toUpperCase();
@@ -169,24 +178,34 @@ export function getStoredAccount() {
   }
 }
 
-export async function hasServerApi() {
-  if (!isLocalMode) return false;
-  if (serverApiAvailable !== null) return serverApiAvailable;
+export async function getServerInfo() {
+  if (!isLocalMode) return { available: false, realtime: "firestore", cloud: true };
+  if (serverInfoCache !== null) return serverInfoCache;
   try {
     const res = await fetch("/api/info", { cache: "no-store" });
     const ct = res.headers.get("content-type") || "";
     if (res.ok && ct.includes("application/json")) {
-      serverApiAvailable = true;
-      return true;
+      const data = await res.json().catch(() => ({}));
+      serverInfoCache = {
+        available: true,
+        realtime: data.realtime || "sse",
+        cloud: Boolean(data.cloud)
+      };
+      return serverInfoCache;
     }
     if (res.status === 404 || (res.ok && ct.includes("text/html"))) {
-      serverApiAvailable = false;
-      return false;
+      serverInfoCache = { available: false, realtime: "local", cloud: false };
+      return serverInfoCache;
     }
-    return false;
+    return { available: false, realtime: "local", cloud: false };
   } catch {
-    return false;
+    return { available: false, realtime: "local", cloud: false };
   }
+}
+
+export async function hasServerApi() {
+  const info = await getServerInfo();
+  return info.available;
 }
 
 export async function getShareOrigin() {
@@ -284,6 +303,8 @@ export function subscribeRoom(roomCode, onData, onError, onConnectionChange) {
   let closed = false;
   let es = null;
   let retryTimer = null;
+  let pollTimer = null;
+  let pollUnsub = null;
   let localUnsub = null;
 
   const connectSSE = () => {
@@ -316,10 +337,52 @@ export function subscribeRoom(roomCode, onData, onError, onConnectionChange) {
     };
   };
 
-  hasServerApi().then((useServer) => {
+  const startHttpPoll = () => {
+    let inFlight = false;
+    let lastVersion = undefined;
+    const pollNow = async () => {
+      if (closed || inFlight) return;
+      inFlight = true;
+      try {
+        const res = await fetch(`/api/rooms/${encodeURIComponent(cleanCode)}`, { cache: "no-store" });
+        if (closed) return;
+        if (!res.ok) throw new Error(`Sync error (${res.status})`);
+        const payload = await res.json();
+        const nextRoom = payload?.room ?? null;
+        const nextVer = nextRoom ? (nextRoom._v ?? JSON.stringify(nextRoom).length) : null;
+        onConnectionChange?.("connected");
+        if (nextVer !== lastVersion) {
+          lastVersion = nextVer;
+          onData(nextRoom, payload?.serverTime ?? Date.now());
+        }
+      } catch (err) {
+        onConnectionChange?.("reconnecting");
+        onError?.(err);
+      } finally {
+        inFlight = false;
+      }
+    };
+
+    let triggers = pollTriggers.get(cleanCode);
+    if (!triggers) {
+      triggers = new Set();
+      pollTriggers.set(cleanCode, triggers);
+    }
+    triggers.add(pollNow);
+    pollUnsub = () => {
+      triggers.delete(pollNow);
+      if (triggers.size === 0) pollTriggers.delete(cleanCode);
+    };
+
+    pollNow();
+    pollTimer = setInterval(pollNow, 900);
+  };
+
+  getServerInfo().then((info) => {
     if (closed) return;
-    if (useServer) {
-      connectSSE();
+    if (info.available) {
+      if (info.realtime === "poll") startHttpPoll();
+      else connectSSE();
       return;
     }
 
@@ -344,7 +407,9 @@ export function subscribeRoom(roomCode, onData, onError, onConnectionChange) {
   return () => {
     closed = true;
     clearTimeout(retryTimer);
+    clearInterval(pollTimer);
     es?.close();
+    pollUnsub?.();
     localUnsub?.();
   };
 }
@@ -832,6 +897,7 @@ export async function performRoomAction(roomCode, action) {
     });
     const body = await res.json().catch(() => ({}));
     if (!res.ok) throw new Error(body.error || "Action failed.");
+    triggerRoomPoll(cleanCode);
     return body;
   }
 
