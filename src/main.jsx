@@ -12,6 +12,7 @@ import {
   logoutAccount,
   MAX_PLAYER_BID,
   MAX_SQUAD_SIZE,
+  normalizeRoomCode,
   performRoomAction,
   registerAccount,
   SETTLE_BANNER_MS,
@@ -213,7 +214,37 @@ function App() {
   const [showStatsModal, setShowStatsModal] = useState(false);
   const [statsTab, setStatsTab] = useState("up");
   const [connState, setConnState] = useState("connected");
+  const [usingServer, setUsingServer] = useState(false);
   const lastBeepSecRef = useRef(null);
+
+  function saveRoomSession(codeStr, payload) {
+    const clean = normalizeRoomCode(codeStr);
+    if (!clean) return;
+    const raw = JSON.stringify(payload);
+    try { sessionStorage.setItem(`ipl_session_${clean}`, raw); } catch {}
+    try { localStorage.setItem(`ipl_session_${clean}`, raw); } catch {}
+  }
+
+  function loadRoomSession(codeStr) {
+    const clean = normalizeRoomCode(codeStr);
+    if (!clean) return null;
+    try {
+      const s = sessionStorage.getItem(`ipl_session_${clean}`);
+      if (s) return JSON.parse(s);
+    } catch {}
+    try {
+      const l = localStorage.getItem(`ipl_session_${clean}`);
+      if (l) return JSON.parse(l);
+    } catch {}
+    return null;
+  }
+
+  function clearRoomSession(codeStr) {
+    const clean = normalizeRoomCode(codeStr);
+    if (!clean) return;
+    try { sessionStorage.removeItem(`ipl_session_${clean}`); } catch {}
+    try { localStorage.removeItem(`ipl_session_${clean}`); } catch {}
+  }
 
   const isHost = !!room && room.hostId === uid;
   const myTeam = room?.members?.[uid]?.team;
@@ -230,20 +261,19 @@ function App() {
   }, [room?.activity, room?.chat]);
 
   useEffect(() => {
-    const pathMatch = location.pathname.match(/\/room\/([A-Z0-9]+)/i);
+    hasServerApi().then(setUsingServer);
+    const pathMatch = location.pathname.match(/\/room\/([^\s/?#]+)/i);
     const queryCode = new URLSearchParams(location.search).get("room");
-    const c = (pathMatch?.[1] || queryCode || "").toUpperCase();
+    const c = normalizeRoomCode(pathMatch?.[1] || queryCode);
     if (c) {
       setRoomCode(c);
-      try {
-        const saved = JSON.parse(sessionStorage.getItem(`ipl_session_${c}`) || "null");
-        if (saved?.uid) {
-          setUid(saved.uid);
-          if (saved.name) setName(saved.name);
-          setActiveRoom(c);
-          return;
-        }
-      } catch { }
+      const saved = loadRoomSession(c);
+      if (saved?.uid) {
+        setUid(saved.uid);
+        if (saved.name) setName(saved.name);
+        setActiveRoom(c);
+        return;
+      }
       setScreen("join");
     }
   }, []);
@@ -257,9 +287,7 @@ function App() {
   useEffect(() => {
     if (room && uid && !room.members?.[uid]) {
       const wasKicked = (room.kickedUids || []).includes(uid);
-      try {
-        sessionStorage.removeItem(`ipl_session_${room.code || activeRoom}`);
-      } catch { }
+      clearRoomSession(room.code || activeRoom);
       setActiveRoom("");
       setRoom(null);
       setUid("");
@@ -282,9 +310,7 @@ function App() {
           setRoom(data);
           setScreen("room");
         } else {
-          try {
-            sessionStorage.removeItem(`ipl_session_${activeRoom}`);
-          } catch {}
+          clearRoomSession(activeRoom);
           setRoom(null);
           setActiveRoom("");
           setUid("");
@@ -431,9 +457,7 @@ function App() {
           { kind: "team", team, text: `${name.trim()} selected ${team}`, at: Date.now() + 1 }
         ]
       });
-      try {
-        sessionStorage.setItem(`ipl_session_${c}`, JSON.stringify({ uid: id, name: name.trim() }));
-      } catch { }
+      saveRoomSession(c, { uid: id, name: name.trim() });
       setUid(id);
       setRoomCode(c);
       setActiveRoom(c);
@@ -447,7 +471,7 @@ function App() {
   }
 
   async function joinRoom(overrideCode) {
-    const targetCode = (overrideCode || roomCode).trim().toUpperCase();
+    const targetCode = normalizeRoomCode(overrideCode || roomCode);
     if (!name.trim() || !targetCode) {
       setMessage("Enter your name and room code.");
       return;
@@ -461,9 +485,7 @@ function App() {
     try {
       const id = account?.uid || makeId();
       await performRoomAction(targetCode, { type: "join", uid: id, name: name.trim(), team });
-      try {
-        sessionStorage.setItem(`ipl_session_${targetCode}`, JSON.stringify({ uid: id, name: name.trim() }));
-      } catch { }
+      saveRoomSession(targetCode, { uid: id, name: name.trim() });
       setUid(id);
       setRoomCode(targetCode);
       setActiveRoom(targetCode);
@@ -479,9 +501,7 @@ function App() {
     if (activeRoom && uid) {
       performRoomAction(activeRoom, { type: "leave", uid }).catch(() => {});
     }
-    try {
-      if (activeRoom) sessionStorage.removeItem(`ipl_session_${activeRoom}`);
-    } catch { }
+    if (activeRoom) clearRoomSession(activeRoom);
     setActiveRoom("");
     setRoom(null);
     setUid("");
@@ -988,7 +1008,13 @@ function App() {
             </div>
           )}
 
-          <div className="homeFoot">{isLocalMode ? "LOCAL WI-FI REAL-TIME SERVER" : "FIREBASE MULTIPLAYER"}</div>
+          <div className="homeFoot">
+            {!isLocalMode
+              ? "FIREBASE MULTIPLAYER"
+              : usingServer
+                ? "LOCAL WI-FI REAL-TIME SERVER"
+                : "LOCAL DEVICE ONLY — ADD FIREBASE KEYS FOR ONLINE MULTIPLAYER"}
+          </div>
         </div>
       </div>
     );

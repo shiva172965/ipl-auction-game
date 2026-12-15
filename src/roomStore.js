@@ -19,23 +19,61 @@ const localListeners = new Map();
 const channel = typeof BroadcastChannel !== "undefined" ? new BroadcastChannel(CHANNEL_NAME) : null;
 let serverApiAvailable = null;
 
+export function normalizeRoomCode(roomCode) {
+  return String(roomCode || "").trim().toUpperCase();
+}
+
+function stripUndefined(value) {
+  if (Array.isArray(value)) {
+    return value.map((item) => (item === undefined ? null : stripUndefined(item)));
+  }
+  if (value && typeof value === "object") {
+    const proto = Object.getPrototypeOf(value);
+    if (proto === Object.prototype || proto === null) {
+      const out = {};
+      for (const [k, v] of Object.entries(value)) {
+        if (v !== undefined) out[k] = stripUndefined(v);
+      }
+      return out;
+    }
+  }
+  return value;
+}
+
+function formatFirestoreError(err) {
+  const code = err?.code || "";
+  if (code === "permission-denied") {
+    return new Error("Firestore permission denied. Publish firestore.rules in Firebase Console.");
+  }
+  if (code === "failed-precondition") {
+    return new Error("Cloud Firestore is not enabled in this Firebase project.");
+  }
+  if (code === "unavailable") {
+    return new Error("Unable to reach Firebase servers. Check your internet connection and retry.");
+  }
+  return err instanceof Error ? err : new Error(String(err || "Database request failed."));
+}
+
 function money(n) {
   return `₹${Number(n || 0).toFixed(2)} Cr`;
 }
 
 function roomKey(roomCode) {
-  return `${STORAGE_PREFIX}${roomCode}`;
+  return `${STORAGE_PREFIX}${normalizeRoomCode(roomCode)}`;
 }
 
 function readLocalRoom(roomCode) {
-  const raw = localStorage.getItem(roomKey(roomCode));
+  const cleanCode = normalizeRoomCode(roomCode);
+  if (!cleanCode) return null;
+  const raw = localStorage.getItem(roomKey(cleanCode));
   return raw ? JSON.parse(raw) : null;
 }
 
 function notifyLocal(roomCode) {
-  const listeners = localListeners.get(roomCode);
+  const cleanCode = normalizeRoomCode(roomCode);
+  const listeners = localListeners.get(cleanCode);
   if (!listeners) return;
-  const data = readLocalRoom(roomCode);
+  const data = readLocalRoom(cleanCode);
   const now = Date.now();
   listeners.forEach((cb) => cb(data, now));
 }
@@ -55,9 +93,11 @@ if (typeof window !== "undefined") {
 }
 
 function writeLocalRoom(roomCode, data) {
-  localStorage.setItem(roomKey(roomCode), JSON.stringify(data));
-  notifyLocal(roomCode);
-  channel?.postMessage({ roomCode });
+  const cleanCode = normalizeRoomCode(roomCode);
+  if (!cleanCode) return;
+  localStorage.setItem(roomKey(cleanCode), JSON.stringify(data));
+  notifyLocal(cleanCode);
+  channel?.postMessage({ roomCode: cleanCode });
 }
 
 export async function registerAccount({ name, email, password }) {
@@ -221,17 +261,22 @@ export async function listActiveRooms() {
 }
 
 export function subscribeRoom(roomCode, onData, onError, onConnectionChange) {
+  const cleanCode = normalizeRoomCode(roomCode);
+  if (!cleanCode) {
+    onData(null, Date.now());
+    return () => {};
+  }
   if (!isLocalMode) {
     onConnectionChange?.("connected");
     return onSnapshot(
-      doc(db, "rooms", roomCode),
+      doc(db, "rooms", cleanCode),
       (snap) => {
         onConnectionChange?.("connected");
         onData(snap.exists() ? snap.data() : null, Date.now());
       },
       (err) => {
         onConnectionChange?.("reconnecting");
-        onError?.(err);
+        onError?.(formatFirestoreError(err));
       }
     );
   }
@@ -244,7 +289,7 @@ export function subscribeRoom(roomCode, onData, onError, onConnectionChange) {
   const connectSSE = () => {
     if (closed) return;
     es?.close();
-    es = new EventSource(`/api/rooms/${encodeURIComponent(roomCode)}/events`);
+    es = new EventSource(`/api/rooms/${encodeURIComponent(cleanCode)}/events`);
     es.onopen = () => {
       onConnectionChange?.("connected");
     };
@@ -279,20 +324,20 @@ export function subscribeRoom(roomCode, onData, onError, onConnectionChange) {
     }
 
     onConnectionChange?.("connected");
-    let listeners = localListeners.get(roomCode);
+    let listeners = localListeners.get(cleanCode);
     if (!listeners) {
       listeners = new Set();
-      localListeners.set(roomCode, listeners);
+      localListeners.set(cleanCode, listeners);
     }
     listeners.add(onData);
     try {
-      onData(readLocalRoom(roomCode), Date.now());
+      onData(readLocalRoom(cleanCode), Date.now());
     } catch (err) {
       onError?.(err);
     }
     localUnsub = () => {
       listeners.delete(onData);
-      if (listeners.size === 0) localListeners.delete(roomCode);
+      if (listeners.size === 0) localListeners.delete(cleanCode);
     };
   });
 
@@ -305,6 +350,8 @@ export function subscribeRoom(roomCode, onData, onError, onConnectionChange) {
 }
 
 export async function createRoomDoc(roomCode, data) {
+  const cleanCode = normalizeRoomCode(roomCode);
+  if (!cleanCode) throw new Error("Invalid room code.");
   const safeSettings = {
     bidTimerSec: data.settings?.bidTimerSec || DEFAULT_BID_SEC,
     auctionMode: data.settings?.auctionMode || "Mega Auction",
@@ -314,14 +361,18 @@ export async function createRoomDoc(roomCode, data) {
     practiceMode: Boolean(data.settings?.practiceMode)
   };
   const safeTeams = Object.fromEntries(TEAMS.map((t) => [t, { budget: DEFAULT_PURSE, squad: [] }]));
-  const safeData = { ...data, settings: safeSettings, teams: safeTeams };
+  const safeData = stripUndefined({ ...data, code: cleanCode, settings: safeSettings, teams: safeTeams });
 
   if (!isLocalMode) {
-    await setDoc(doc(db, "rooms", roomCode), { ...safeData, createdAt: serverTimestamp() });
-    return;
+    try {
+      await setDoc(doc(db, "rooms", cleanCode), { ...safeData, createdAt: serverTimestamp() });
+      return;
+    } catch (err) {
+      throw formatFirestoreError(err);
+    }
   }
   if (await hasServerApi()) {
-    const res = await fetch(`/api/rooms/${encodeURIComponent(roomCode)}`, {
+    const res = await fetch(`/api/rooms/${encodeURIComponent(cleanCode)}`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ ...safeData, createdAt: Date.now() })
@@ -329,7 +380,7 @@ export async function createRoomDoc(roomCode, data) {
     if (!res.ok) throw new Error("Failed to create room on local server.");
     return;
   }
-  writeLocalRoom(roomCode, { ...safeData, createdAt: Date.now() });
+  writeLocalRoom(cleanCode, { ...safeData, createdAt: Date.now() });
 }
 
 function getBidMs(room) {
@@ -756,18 +807,25 @@ function applyFallbackAction(room, action) {
 }
 
 export async function performRoomAction(roomCode, action) {
+  const cleanCode = normalizeRoomCode(roomCode);
+  if (!cleanCode) throw new Error("Room code not found.");
+
   if (!isLocalMode) {
-    const ref = doc(db, "rooms", roomCode);
-    await runTransaction(db, async (tx) => {
-      const snap = await tx.get(ref);
-      const patch = applyFallbackAction(snap.exists() ? snap.data() : null, action);
-      if (patch !== undefined) tx.update(ref, patch);
-    });
-    return;
+    const ref = doc(db, "rooms", cleanCode);
+    try {
+      await runTransaction(db, async (tx) => {
+        const snap = await tx.get(ref);
+        const patch = applyFallbackAction(snap.exists() ? snap.data() : null, action);
+        if (patch !== undefined) tx.update(ref, stripUndefined(patch));
+      });
+      return;
+    } catch (err) {
+      throw formatFirestoreError(err);
+    }
   }
 
   if (await hasServerApi()) {
-    const res = await fetch(`/api/rooms/${encodeURIComponent(roomCode)}/action`, {
+    const res = await fetch(`/api/rooms/${encodeURIComponent(cleanCode)}/action`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(action)
@@ -777,9 +835,12 @@ export async function performRoomAction(roomCode, action) {
     return body;
   }
 
-  const current = readLocalRoom(roomCode);
+  const current = readLocalRoom(cleanCode);
+  if (!current && typeof location !== "undefined" && location.hostname !== "localhost" && location.hostname !== "127.0.0.1") {
+    throw new Error("Room code not found on this device. Cross-device multiplayer requires Firebase env vars (VITE_FIREBASE_*) configured in Vercel.");
+  }
   const patch = applyFallbackAction(current, action);
   if (patch !== undefined) {
-    writeLocalRoom(roomCode, { ...current, ...patch });
+    writeLocalRoom(cleanCode, stripUndefined({ ...current, ...patch }));
   }
 }
